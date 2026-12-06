@@ -1,0 +1,43 @@
+name: Deploy site to GitHub Pages
+
+# Manual only. The live site (https://devroadtosucces15-boop.github.io/Phoenix-Fire/) is the output of
+# phoenix/build.mjs, not of `astro build`, so this builds that and publishes it. The copy of the repo
+# lives under public/ (the Stacki conversion moved it there), so the build runs from that folder.
+# This does NOT replace the data refresh (scripts/fetch.mjs), card drawing or Discord posting that the
+# original repo's update.yml does every 15 minutes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build Phoenix Fire site
+        working-directory: public
+        run: node phoenix/build.mjs --live --out ../site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

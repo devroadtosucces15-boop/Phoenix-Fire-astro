@@ -1,10 +1,14 @@
+---
+// BASE_URL has no trailing slash when a base is set, so normalise it before joining.
+const crest = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/crest.png`;
+---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phoenix Fire Brain</title>
-<link rel="icon" href="/crest.png">
+<link rel="icon" href={crest}>
 <style is:global>
 :root{color-scheme:dark;--ink:#0a0705;--panel:#14100c;--panel2:#1b1510;--line:#2c231b;--txt:#efe8df;--mute:#9a9186;--acc:#e8651a;--gold:#efcf7a;--ok:#4be08a;--bad:#ff7d72;--steel:#8c97ad;
 --display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--ui:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace}
@@ -59,7 +63,7 @@ textarea:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-
 </head>
 <body>
 <div class="wrap">
-<header class="top"><img src="/crest.png" alt=""><div><h1>Phoenix Fire <em>Brain</em></h1><p class="lede" id="lede">Rise. Burn. Repeat.</p></div><div class="live" id="live"><i></i><span>connecting</span></div></header>
+<header class="top"><img src={crest} alt=""><div><h1>Phoenix Fire <em>Brain</em></h1><p class="lede" id="lede">Rise. Burn. Repeat.</p></div><div class="live" id="live"><i></i><span>connecting</span></div></header>
 <div id="ustrip"></div>
 <nav class="bar"><div class="r" role="tablist" id="tabs"></div><div class="r" id="tools"></div></nav>
 <main id="main"></main>
