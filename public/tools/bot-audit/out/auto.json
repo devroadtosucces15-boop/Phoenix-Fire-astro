@@ -1,0 +1,5546 @@
+{
+ "items": [
+  {
+   "id": "dm:notify:announce",
+   "name": "DM · Announcements & rules",
+   "category": "DM",
+   "trigger": "notify type \"announce\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 📣 Sample Announcements & rules"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-announce.png?v=20"
+           },
+           "description": "Announcement"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it.\n\n**Please open the site and tap “Got it” to acknowledge.**"
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:claim",
+   "name": "DM · Player claim decisions",
+   "category": "DM",
+   "trigger": "notify type \"claim\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🪪 Sample Player claim decisions"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-claim.png?v=20"
+           },
+           "description": "Claim decision"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:trial",
+   "name": "DM · My scouting tips",
+   "category": "DM",
+   "trigger": "notify type \"trial\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🔭 Sample My scouting tips"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-trial.png?v=20"
+           },
+           "description": "Scouting tip"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:trialstage",
+   "name": "DM · Trial stage changes – my trial and the Dugout board",
+   "category": "DM",
+   "trigger": "notify type \"trialstage\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "off",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🏟️ Sample Trial stage changes – my trial and the Dugout board"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-trialstage.png?v=20"
+           },
+           "description": "Trial update"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:rush",
+   "name": "DM · My Rush results",
+   "category": "DM",
+   "trigger": "notify type \"rush\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### ⚡ Sample My Rush results"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-rush.png?v=20"
+           },
+           "description": "Rush result"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:lfg",
+   "name": "DM · Rush calls – someone is available to play",
+   "category": "DM",
+   "trigger": "notify type \"lfg\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🙋 Sample Rush calls – someone is available to play"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-lfg.png?v=20"
+           },
+           "description": "Rush call"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:badge",
+   "name": "DM · Badges & achievements I get",
+   "category": "DM",
+   "trigger": "notify type \"badge\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🎖️ Sample Badges & achievements I get"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-badge.png?v=20"
+           },
+           "description": "Badge earned"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:request",
+   "name": "DM · My club & privacy requests",
+   "category": "DM",
+   "trigger": "notify type \"request\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 📨 Sample My club & privacy requests"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-request.png?v=20"
+           },
+           "description": "Request update"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:idea",
+   "name": "DM · Replies to my suggestions",
+   "category": "DM",
+   "trigger": "notify type \"idea\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 💡 Sample Replies to my suggestions"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-idea.png?v=20"
+           },
+           "description": "Idea reply"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:event",
+   "name": "DM · New events, changes and session reports",
+   "category": "DM",
+   "trigger": "notify type \"event\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 📅 Sample New events, changes and session reports"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-event.png?v=20"
+           },
+           "description": "Session update"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:award",
+   "name": "DM · Weekly awards – results and my wins",
+   "category": "DM",
+   "trigger": "notify type \"award\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15716218,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🏆 Sample Weekly awards – results and my wins"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-award.png?v=20"
+           },
+           "description": "Weekly awards"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:feedback",
+   "name": "DM · Anonymous feedback from teammates",
+   "category": "DM",
+   "trigger": "notify type \"feedback\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 💌 Sample Anonymous feedback from teammates"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-feedback.png?v=20"
+           },
+           "description": "Feedback for you"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:predict",
+   "name": "DM · My prediction points",
+   "category": "DM",
+   "trigger": "notify type \"predict\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15716218,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🔮 Sample My prediction points"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-predict.png?v=20"
+           },
+           "description": "Prediction points"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:points",
+   "name": "DM · Weekly points balance – what I earned and can spend",
+   "category": "DM",
+   "trigger": "notify type \"points\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15716218,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### ⭐ Sample Weekly points balance – what I earned and can spend"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-points.png?v=20"
+           },
+           "description": "Your points"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:game",
+   "name": "DM · Game updates – new max level & rules",
+   "category": "DM",
+   "trigger": "notify type \"game\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🎮 Sample Game updates – new max level & rules"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-game.png?v=20"
+           },
+           "description": "Game update"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:mention",
+   "name": "DM · When someone @mentions me",
+   "category": "DM",
+   "trigger": "notify type \"mention\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 📣 Sample When someone @mentions me"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-mention.png?v=20"
+           },
+           "description": "You were mentioned"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:message",
+   "name": "DM · New DMs and group chat messages",
+   "category": "DM",
+   "trigger": "notify type \"message\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 💬 Sample New DMs and group chat messages"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-message.png?v=20"
+           },
+           "description": "New message"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:feed",
+   "name": "DM · Comments, replies and reactions on my feed posts",
+   "category": "DM",
+   "trigger": "notify type \"feed\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 💬 Sample Comments, replies and reactions on my feed posts"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-feed.png?v=20"
+           },
+           "description": "Feed activity"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:storage",
+   "name": "DM · Media storage clean-ups (feed photos & clips)",
+   "category": "DM",
+   "trigger": "notify type \"storage\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 7108752,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 💾 Sample Media storage clean-ups (feed photos & clips)"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-storage.png?v=20"
+           },
+           "description": "Storage guard"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:queue",
+   "name": "DM · Manager to-dos (new claims, trials, Rush results, requests)",
+   "category": "DM",
+   "trigger": "notify type \"queue\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 7108752,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🛡️ Sample Manager to-dos (new claims, trials, Rush results, requests)"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-queue.png?v=20"
+           },
+           "description": "Manager to-do"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:moderation",
+   "name": "DM · Warnings and mutes from the managers",
+   "category": "DM",
+   "trigger": "notify type \"moderation\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 16743794,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🛡️ Sample Warnings and mutes from the managers"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-moderation.png?v=20"
+           },
+           "description": "Manager warning"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:play",
+   "name": "DM · New plays assigned to me",
+   "category": "DM",
+   "trigger": "notify type \"play\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 📋 Sample New plays assigned to me"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-play.png?v=20"
+           },
+           "description": "New play"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:card",
+   "name": "DM · Card Studio – decisions on my card request",
+   "category": "DM",
+   "trigger": "notify type \"card\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15716218,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🪪 Sample Card Studio – decisions on my card request"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-card.png?v=20"
+           },
+           "description": "Card decision"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:wave",
+   "name": "DM · Waves from teammates in the Hub",
+   "category": "DM",
+   "trigger": "notify type \"wave\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 👋 Sample Waves from teammates in the Hub"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-wave.png?v=20"
+           },
+           "description": "Wave"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:remind",
+   "name": "DM · Reminders – feedback waiting for you, and the odd nudge to use it",
+   "category": "DM",
+   "trigger": "notify type \"remind\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### ⏰ Sample Reminders – feedback waiting for you, and the odd nudge to use it"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-remind.png?v=20"
+           },
+           "description": "Reminder"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:caution",
+   "name": "DM · Caution – a player disagrees with or is confused by feedback",
+   "category": "DM",
+   "trigger": "notify type \"caution\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### ⚠️ Sample Caution – a player disagrees with or is confused by feedback"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-caution.png?v=20"
+           },
+           "description": "Caution"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:live",
+   "name": "DM · The club goes live on Twitch or YouTube",
+   "category": "DM",
+   "trigger": "notify type \"live\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "site",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🔴 Sample The club goes live on Twitch or YouTube"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-live.png?v=20"
+           },
+           "description": "We are live"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "dm:notify:test",
+   "name": "DM · Test notifications",
+   "category": "DM",
+   "trigger": "notify type \"test\"",
+   "schedule": "queued, sent by the 10-minute cron (or right after the request)",
+   "destination": [
+    "DM"
+   ],
+   "flag": "notifications",
+   "level": "members",
+   "source": "bot/notify.js deliverDMs()",
+   "dmDefault": "dm",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 7108752,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · ALERT\n### 🔔 Sample Test notifications"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-dm-test.png?v=20"
+           },
+           "description": "Test alert"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "Sample notification text, as a member would receive it."
+        },
+        {
+         "type": 10,
+         "content": "-# Sent <t:1795301451:R> · change DM settings: Squad Hub → 🔔 Alerts"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#alerts",
+           "label": "Open on the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ],
+   "how": "real"
+  },
+  {
+   "id": "auto:live",
+   "name": "Club goes live (Twitch / YouTube)",
+   "category": "automated",
+   "trigger": "cron: live check finds the club on air",
+   "schedule": "every 10 min",
+   "destination": [
+    "announcements"
+   ],
+   "flag": "liveAnnounce",
+   "level": "owner",
+   "source": "bot/live.js livePost()",
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · LIVE · TWITCH\n### 🔴 Phoenix Fire is live\n-# Sample · Pro Clubs night"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-post-live.png?v=20"
+           },
+           "description": "We are live"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "We just went on air – drop in, watch along and say hello in the chat."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# Watch from the club site or straight on the platform"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/watch.html",
+           "label": "Watch on the site"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://twitch.tv/sample",
+           "label": "Open Twitch"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:memberlive",
+   "name": "Member goes live",
+   "category": "automated",
+   "trigger": "cron: member stream check",
+   "schedule": "every 10 min",
+   "destination": [
+    "announcements"
+   ],
+   "flag": "memberLive",
+   "level": "owner",
+   "source": "bot/memberlive.js livePanel()",
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · LIVE · TWITCH\n### 🔴 Mike is live\n-# Sample · Ranked grind"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-post-memberlive.png?v=20"
+           },
+           "description": "Member live"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "<@222> just went on air – drop in and say hello."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# Streaming from their profile on the site"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://twitch.tv/sample",
+           "label": "Watch live"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:uptime-down",
+   "name": "Uptime alert: down",
+   "category": "automated",
+   "trigger": "cron: 24/7 monitor sees a problem",
+   "schedule": "every 10 min, only on change",
+   "destination": [
+    "DM owner"
+   ],
+   "flag": "always on",
+   "level": "owner",
+   "source": "bot/monitor.js alertPanel()",
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 16743794,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# STAFF · UPTIME MONITOR\n### Phoenix bot: something's down"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-health.png?v=20"
+           },
+           "description": "Bot status"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "• Worker: EA relay timed out"
+        },
+        {
+         "type": 10,
+         "content": "-# Checked every 10 minutes · you only hear about changes"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:uptime-up",
+   "name": "Uptime alert: back to normal",
+   "category": "automated",
+   "trigger": "cron: monitor recovers",
+   "schedule": "every 10 min, only on change",
+   "destination": [
+    "DM owner"
+   ],
+   "flag": "always on",
+   "level": "owner",
+   "source": "bot/monitor.js alertPanel()",
+   "related": [
+    "auto:uptime-down"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# STAFF · UPTIME MONITOR\n### Phoenix bot: back to normal (was down since 2026-11-21 21:50 UTC)"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-health.png?v=20"
+           },
+           "description": "Bot status"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# Checked every 10 minutes · you only hear about changes"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:burner-report",
+   "name": "Burner club match report",
+   "category": "automated",
+   "trigger": "GitHub Action fetch: tracked burner club plays",
+   "schedule": "every update run",
+   "destination": [
+    "match_results"
+   ],
+   "flag": "burners",
+   "level": "members",
+   "source": "bot/burnerstats.js reportMessage()",
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# BURNER TRACKER · LEAGUE\n## 🔥 Burner FC 3–1 Sample FC\n-# ✅ Win · <t:1795301450:f> · burner club report"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-post-burner.png?v=20"
+           },
+           "description": "Burner report"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**⚽ Goals** Niko-the-Great ×2, kingmitch93\n**🎯 Assists** kingmitch93, Sample Three\n**⭐ Man of the match** Niko-the-Great (8.4)"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# **LINEUP (3)**"
+        },
+        {
+         "type": 10,
+         "content": "`8.4` Niko-the-Great ⚽2\n`7.6` kingmitch93 ⚽ 🎯\n`6.9` Sample Three 🎯"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**📊 Season so far** 5W 1D 2L · 18–9 · 63% wins · 3W streak"
+        },
+        {
+         "type": 10,
+         "content": "-# Burner tracker · club 42"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/burners.html#c42",
+           "label": "Burner card"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:watchlist-video",
+   "name": "New video from a watched creator",
+   "category": "automated",
+   "trigger": "cron: watch list finds a new video",
+   "schedule": "about hourly",
+   "destination": [
+    "announcements"
+   ],
+   "flag": "watchlist",
+   "level": "owner",
+   "source": "bot/watchlist.js videoPanel()",
+   "related": [
+    "slash:/watch"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · NEW VIDEO · 🛠️ BUILDS\n### Sample · Best CAM build for FC 27 Pro Clubs\n-# SAMPLE Channel"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "https://i.ytimg.com/vi/sampleVid001/hqdefault.jpg"
+           },
+           "description": "Sample · Best CAM build for FC 27 Pro Clubs"
+          }
+         ]
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "norex:wl:useful:sampleVid001",
+           "label": "👍 Useful · 3"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://www.youtube.com/watch?v=sampleVid001",
+           "label": "Watch"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:discovery",
+   "name": "Approved discovery post",
+   "category": "automated",
+   "trigger": "manager approves a /share tip",
+   "schedule": "on approval",
+   "destination": [
+    "announcements"
+   ],
+   "flag": "discoveries",
+   "level": "owner",
+   "source": "bot/discoveries.js discoveryPanel()",
+   "related": [
+    "slash:/share"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15716218,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-discovery.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · DISCOVERY\n### Sample · Jockey without fouling\n-# Shared by <@333> · approved by <@111>"
+        },
+        {
+         "type": 10,
+         "content": "Hold L1 and a direction."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "norex:dc:useful:1",
+           "label": "👍 Useful · 2"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://example.com",
+           "label": "Open link"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#discoveries",
+           "label": "On the site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:birthday",
+   "name": "Birthday post",
+   "category": "automated",
+   "trigger": "cron: a member birthday",
+   "schedule": "once a day",
+   "destination": [
+    "announcements"
+   ],
+   "flag": "fun",
+   "level": "owner",
+   "source": "bot/fun.js birthdayPanel()",
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 10,
+       "content": "<@222>"
+      },
+      {
+       "type": 17,
+       "accent_color": 15716218,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · BIRTHDAYS\n## 🎂 Happy birthday!"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-post-birthday.png?v=20"
+           },
+           "description": "Happy birthday"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "🎉 <@222>"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# From everyone at the club – have a good one"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "users": [
+       "222"
+      ],
+      "roles": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:welcome",
+   "name": "Welcome post",
+   "category": "automated",
+   "trigger": "member joins the server",
+   "schedule": "cron: member watch",
+   "destination": [
+    "welcome"
+   ],
+   "flag": "serverTools",
+   "level": "members",
+   "source": "bot/servertools.js welcomeMessage()",
+   "related": [
+    "slash:/setup welcome"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 10,
+       "content": "Welcome to the crew, <@222>! 👋"
+      },
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# WELCOME\n## Welcome to Phoenix Fire\n-# Glad you’re here, Mike"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-post-welcome.png?v=20"
+           },
+           "description": "Welcome"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**Start here**\n📜 Read the rules and say hi in the chat\n🏠 Log in to the **Squad Hub** with Discord and claim your player\n📊 Results, stats and the squad are on the **club site**"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html",
+           "label": "Squad Hub"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/",
+           "label": "Club site"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "users": [
+       "222"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:pingroles",
+   "name": "Ping-roles panel",
+   "category": "automated",
+   "trigger": "/setup pingroles",
+   "schedule": "on command",
+   "destination": [
+    "configured channel"
+   ],
+   "flag": "serverTools",
+   "level": "managers",
+   "source": "bot/servertools.js pingPanel()",
+   "related": [
+    "slash:/setup pingroles"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · PINGS\n## 🔔 Pick your pings\n-# Tap to turn one on, tap again to turn it off. Only you see the answer."
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-general.png?v=20"
+           },
+           "description": "Phoenix Fire"
+          }
+         ]
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "⚽ **Match night**\n-# League and match-night call-ups"
+          }
+         ],
+         "accessory": {
+          "type": 2,
+          "style": 2,
+          "custom_id": "norex:pr:match",
+          "label": "On / off"
+         }
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "🎮 **Rush LFG**\n-# Someone is looking for a Rush squad"
+          }
+         ],
+         "accessory": {
+          "type": 2,
+          "style": 2,
+          "custom_id": "norex:pr:rush",
+          "label": "On / off"
+         }
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "🔴 **Stream alerts**\n-# A member or the club goes live"
+          }
+         ],
+         "accessory": {
+          "type": 2,
+          "style": 2,
+          "custom_id": "norex:pr:streams",
+          "label": "On / off"
+         }
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "🎬 **New videos**\n-# New FC Clubs videos worth watching"
+          }
+         ],
+         "accessory": {
+          "type": 2,
+          "style": 2,
+          "custom_id": "norex:pr:videos",
+          "label": "On / off"
+         }
+        },
+        {
+         "type": 10,
+         "content": "-# Only people who switch a ping on get notified"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:lfg-open",
+   "name": "Rush LFG call (open)",
+   "category": "automated",
+   "trigger": "/lfg now",
+   "schedule": "on command, expires in 60 min",
+   "destination": [
+    "Rush channel + Rush role ping"
+   ],
+   "flag": "rushLfg",
+   "level": "owner",
+   "source": "bot/lfg.js lfgMessage()",
+   "status": "owner testing",
+   "related": [
+    "slash:/lfg now"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 10,
+       "content": "<@&R1>"
+      },
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-cmd-lfg-post.png?v=20"
+           },
+           "description": "Available for Rush"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH\n## ⚡ Mike is available for Rush\n-# Until <t:1795305050:t> · <t:1795305050:R>"
+        },
+        {
+         "type": 10,
+         "content": "📝 Rush 5v5 anyone?"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**🎯 Position** Any position\n**✅ In** Jez"
+        },
+        {
+         "type": 10,
+         "content": "-# Tap I’m in to answer · the poster can add an hour or take it down"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:lfg:7:in",
+           "label": "I’m in",
+           "emoji": {
+            "name": "✅"
+           }
+          },
+          {
+           "type": 2,
+           "style": 1,
+           "custom_id": "pf:lfg:7:lobby",
+           "label": "Make a lobby",
+           "emoji": {
+            "name": "🎮"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:lfg:7:plus",
+           "label": "+1 hour",
+           "emoji": {
+            "name": "⏱️"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:lfg:7:down",
+           "label": "Take down",
+           "emoji": {
+            "name": "✋"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:lfg:alert",
+           "label": "Alert me",
+           "emoji": {
+            "name": "🔔"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": [],
+      "roles": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:lfg-expired",
+   "name": "Rush LFG call (expired)",
+   "category": "automated",
+   "trigger": "cron: call passes its time",
+   "schedule": "every 10 min",
+   "destination": [
+    "edits the original post"
+   ],
+   "flag": "rushLfg",
+   "level": "owner",
+   "source": "bot/lfg.js lfgMessage()",
+   "status": "owner testing",
+   "related": [
+    "auto:lfg-open"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 7108752,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-cmd-lfg-post.png?v=20"
+           },
+           "description": "Available for Rush"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH\n## ⚡ Mike is available for Rush\n-# This call is over"
+        },
+        {
+         "type": 10,
+         "content": "📝 Rush 5v5 anyone?"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**🎯 Position** Any position\n**✅ In** –"
+        },
+        {
+         "type": 10,
+         "content": "-# Expired, taken down or matched"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:session-recap",
+   "name": "Session recap (a playing session has ended)",
+   "category": "automated",
+   "trigger": "GitHub Action: no new match for the idle gap after a run of matches",
+   "schedule": "every update run (session-recap.mjs), once per session",
+   "destination": [
+    "session recaps channel (session_recaps, falls back to match_results)"
+   ],
+   "flag": "always on when channel set",
+   "level": "members",
+   "source": "bot/sessionrecap.js postSessionRecap()",
+   "status": "live",
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "**`PHOENIX FIRE 1`** · LEAGUE"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-recap.png?v=20"
+           },
+           "description": "Session recap"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · SESSION RECAP\n## 2 won, 0 drawn, 1 lost\n-# <t:1795294250:f> to <t:1795299650:t> · 3 matches"
+        },
+        {
+         "type": 10,
+         "content": "**Record** 2W 0D 1L\n**Goals** 7–3 (+4)\n**Clean sheets** 1"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# **MATCHES**"
+        },
+        {
+         "type": 10,
+         "content": "🟩 **2–0** Grassbox V2 · League\n🟩 **4–1** Upyerpaw · League\n🟥 **1–2** Rivals FC · League"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# **GOALS AND ASSISTS**"
+        },
+        {
+         "type": 10,
+         "content": "⚽ **Lucus1997** 5 goals, 1 assist\n⚽ **Pain11x** 1 goal, 2 assists"
+        },
+        {
+         "type": 10,
+         "content": "-# **BEST AVERAGE RATING**"
+        },
+        {
+         "type": 10,
+         "content": "**Lucus1997** 9.1 average over 3"
+        },
+        {
+         "type": 10,
+         "content": "-# **MAN OF THE MATCH**"
+        },
+        {
+         "type": 10,
+         "content": "⭐ **Lucus1997** ×2"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# **STANDOUT STATS**"
+        },
+        {
+         "type": 10,
+         "content": "**Interceptions** iTry_Clutxh (9)\n**Best positioning** kingmitch93 (96%)\nTeam in position 91% of the time.\n-# From EA's event counters, 3 of 3 matches."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# **WHAT TO WORK ON**"
+        },
+        {
+         "type": 10,
+         "content": "• Defending: 3 conceded in 3 matches, 1.0 a game.\n• Passing: 84% against their 88%."
+        },
+        {
+         "type": 10,
+         "content": "-# One recap per session · written from the match numbers"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:event-league",
+   "name": "Event post: league night",
+   "category": "automated",
+   "trigger": "manager creates an event (site or /host)",
+   "schedule": "on create, refreshed after every answer",
+   "destination": [
+    "match_notifications",
+    "announcements"
+   ],
+   "flag": "events",
+   "level": "public",
+   "source": "bot/events.js eventMessage()",
+   "related": [
+    "slash:/schedule",
+    "slash:/host"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-matchnight.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · LEAGUE NIGHT\n## 🏆 League night\n-# <t:1795387850:F> · <t:1795387850:R> · 1 h 30 min"
+        },
+        {
+         "type": 10,
+         "content": "📝 Be on 10 minutes early."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**Answers** ✅ 1 · ❔ 1 · ❌ 1"
+        },
+        {
+         "type": 10,
+         "content": "**In** Mike"
+        },
+        {
+         "type": 10,
+         "content": "**❔ Maybe (1)** Jez\n**❌ Out (1)** Kruger"
+        },
+        {
+         "type": 10,
+         "content": "**🧩 Still needed** 10 more players · 1 GK · 1 ST"
+        },
+        {
+         "type": 10,
+         "content": "-# Tap a button to answer · only you see the confirmation"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "norex:ev:1:yes",
+           "label": "I’m in",
+           "emoji": {
+            "name": "✅"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "norex:ev:1:maybe",
+           "label": "Maybe",
+           "emoji": {
+            "name": "❔"
+           }
+          },
+          {
+           "type": 2,
+           "style": 4,
+           "custom_id": "norex:ev:1:no",
+           "label": "Can’t make it",
+           "emoji": {
+            "name": "❌"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-1",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:event-rush",
+   "name": "Event post: Rush session",
+   "category": "automated",
+   "trigger": "manager creates a Rush event",
+   "schedule": "on create, refreshed after every answer",
+   "destination": [
+    "match_notifications",
+    "announcements"
+   ],
+   "flag": "events",
+   "level": "public",
+   "source": "bot/events.js eventMessage()",
+   "related": [
+    "slash:/schedule",
+    "slash:/host"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-matchnight.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH SESSION\n## ⚡ Rush night\n-# <t:1795387850:F> · <t:1795387850:R> · 1 h 30 min"
+        },
+        {
+         "type": 10,
+         "content": "📝 Be on 10 minutes early."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**Answers** ✅ 1 · ❔ 1 · ❌ 1"
+        },
+        {
+         "type": 10,
+         "content": "**In** Mike"
+        },
+        {
+         "type": 10,
+         "content": "**🧩 Still needed** 10 more players · 1 GK · 2 ST"
+        },
+        {
+         "type": 10,
+         "content": "-# Tap a button to answer · only you see the confirmation"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "norex:ev:2:yes",
+           "label": "I’m in",
+           "emoji": {
+            "name": "✅"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "norex:ev:2:maybe",
+           "label": "Maybe",
+           "emoji": {
+            "name": "❔"
+           }
+          },
+          {
+           "type": 2,
+           "style": 4,
+           "custom_id": "norex:ev:2:no",
+           "label": "Can’t make it",
+           "emoji": {
+            "name": "❌"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-2",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:event-cancelled",
+   "name": "Event post: cancelled",
+   "category": "automated",
+   "trigger": "manager cancels an event",
+   "schedule": "on create, refreshed after every answer",
+   "destination": [
+    "match_notifications",
+    "announcements"
+   ],
+   "flag": "events",
+   "level": "public",
+   "source": "bot/events.js eventMessage()",
+   "related": [
+    "auto:event-league"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 7108752,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-eventcancelled.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · LEAGUE NIGHT\n## 🏆 🚫 Cancelled · League night\n-# <t:1795387850:F> · <t:1795387850:R> · 1 h 30 min"
+        },
+        {
+         "type": 10,
+         "content": "📝 Be on 10 minutes early."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**Answers** ✅ 1 · ❔ 1 · ❌ 1"
+        },
+        {
+         "type": 10,
+         "content": "**In** Mike"
+        },
+        {
+         "type": 10,
+         "content": "**🧩 Still needed** 10 more players · 1 GK · 1 ST"
+        },
+        {
+         "type": 10,
+         "content": "-# This event is closed"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-3",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:event-roster",
+   "name": "Event post: with the roster picture",
+   "category": "automated",
+   "trigger": "manager creates an event, roster flag on",
+   "schedule": "on create, refreshed after every answer",
+   "destination": [
+    "match_notifications",
+    "announcements"
+   ],
+   "flag": "events",
+   "level": "public",
+   "source": "bot/events.js eventMessage()",
+   "related": [
+    "auto:event-league"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-matchnight.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · LEAGUE NIGHT\n## 🏆 League night\n-# <t:1795387850:F> · <t:1795387850:R> · 1 h 30 min"
+        },
+        {
+         "type": 10,
+         "content": "📝 Be on 10 minutes early."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**Answers** ✅ 1 · ❔ 1 · ❌ 1"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "https://example.com/roster-sample.png"
+           },
+           "description": "In: 1 Mike ST, 2 Jez CM"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**🧩 Still needed** 10 more players · 1 GK · 1 ST"
+        },
+        {
+         "type": 10,
+         "content": "-# Tap a button to answer · only you see the confirmation"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "norex:ev:1:yes",
+           "label": "I’m in",
+           "emoji": {
+            "name": "✅"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "norex:ev:1:maybe",
+           "label": "Maybe",
+           "emoji": {
+            "name": "❔"
+           }
+          },
+          {
+           "type": 2,
+           "style": 4,
+           "custom_id": "norex:ev:1:no",
+           "label": "Can’t make it",
+           "emoji": {
+            "name": "❌"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-1",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:checkin",
+   "name": "Check-in post",
+   "category": "automated",
+   "trigger": "cron: 30 minutes before kick-off",
+   "schedule": "posted 30 min before kick-off, refreshed on every check-in",
+   "destination": [
+    "match_notifications"
+   ],
+   "flag": "matchNight",
+   "level": "public",
+   "source": "bot/events.js checkinMessage()",
+   "related": [
+    "auto:event-league"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-checkin.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · CHECK-IN\n## ⏰ Check in now · League night\n-# <t:1795303250:F> · <t:1795303250:R>"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**Checked in** ✅ 1\n**Not yet** 1"
+        },
+        {
+         "type": 10,
+         "content": "-# **CHECKED IN**\n` 1` **Mike**"
+        },
+        {
+         "type": 10,
+         "content": "-# **NOT CHECKED IN – NOT CONSIDERED UNTIL THEY DO**\n` 2` **Jez** · maybe"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "⏱️ **Be lined up 10 minutes before the start.** There is a grace period of 5 to 10 minutes. After that we start without you.\n👥 **6 real players are needed to start.** AI players do not count; playoffs and other tournaments need 8. Fewer than 6 by the start time and the session is cancelled or rescheduled."
+        },
+        {
+         "type": 10,
+         "content": "-# Only players who check in are considered for the lineup"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "phoenix:ci:1",
+           "label": "Check in",
+           "emoji": {
+            "name": "✅"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-1",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:checkin-roster",
+   "name": "Check-in post: with the roster picture",
+   "category": "automated",
+   "trigger": "cron: 30 minutes before kick-off, roster flag on",
+   "schedule": "posted 30 min before kick-off, refreshed on every check-in",
+   "destination": [
+    "match_notifications"
+   ],
+   "flag": "matchNight",
+   "level": "public",
+   "source": "bot/events.js checkinMessage()",
+   "related": [
+    "auto:event-league"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · CHECK-IN\n## ⏰ Check in now · League night\n-# <t:1795303250:F> · <t:1795303250:R>"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**Checked in** ✅ 1\n**Not yet** 1"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "https://example.com/roster-sample.png"
+           },
+           "description": "In: 1 Mike ST, 2 Jez CM"
+          }
+         ]
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "⏱️ **Be lined up 10 minutes before the start.** There is a grace period of 5 to 10 minutes. After that we start without you.\n👥 **6 real players are needed to start.** AI players do not count; playoffs and other tournaments need 8. Fewer than 6 by the start time and the session is cancelled or rescheduled."
+        },
+        {
+         "type": 10,
+         "content": "-# Only players who check in are considered for the lineup"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "phoenix:ci:1",
+           "label": "Check in",
+           "emoji": {
+            "name": "✅"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-1",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:checkin-reply",
+   "name": "Check in button reply",
+   "category": "automated",
+   "trigger": "member presses Check in",
+   "schedule": "on press",
+   "destination": [
+    "ephemeral reply to the member"
+   ],
+   "flag": "matchNight",
+   "level": "members",
+   "source": "bot/botcmds.js checkinDone()",
+   "related": [
+    "auto:checkin"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32832,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 7108752,
+       "components": [
+        {
+         "type": 10,
+         "content": "✅ You are checked in for **League night** · <t:1795303250:F> (<t:1795303250:R>). Be lined up 10 minutes before the start."
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:lineup-suggested",
+   "name": "Lineup post: suggested",
+   "category": "automated",
+   "trigger": "cron: suggested lineup before check-in",
+   "schedule": "on lineup save",
+   "destination": [
+    "match_notifications"
+   ],
+   "flag": "matchNight",
+   "level": "public",
+   "source": "bot/events.js lineupEmbed()",
+   "related": [
+    "auto:checkin"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/lineup-4-3-3.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · MATCH NIGHT\n## 🧩 Suggested lineup · 4-3-3\n-# League night · <t:1795387850:F> · <t:1795387850:R>"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# **GK**\n`GK ` **Kruger**"
+        },
+        {
+         "type": 10,
+         "content": "-# **MIDFIELD**\n`CM ` **Jez**"
+        },
+        {
+         "type": 10,
+         "content": "-# **ATTACK**\n`ST ` **Mike**"
+        },
+        {
+         "type": 10,
+         "content": "-# **BENCH · IN THE ORDER THEY ANSWERED**\n` 4` **Sam** · ✅ in\n` 5` **Lee** · ❔ maybe"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "📝 **This is a suggested lineup.** It was picked from the answers so far.\n⏰ **Check in 30 minutes before kick-off.** Anyone who has not checked in will not be considered."
+        },
+        {
+         "type": 10,
+         "content": "⏱️ **Be lined up 10 minutes before the start.** There is a grace period of 5 to 10 minutes. After that we start without you.\n👥 **6 real players are needed to start.** AI players do not count; playoffs and other tournaments need 8. Fewer than 6 by the start time and the session is cancelled or rescheduled."
+        },
+        {
+         "type": 10,
+         "content": "-# 3 starting · 2 on the bench · Play Style per position in the Handbook"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-1",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:lineup-final",
+   "name": "Lineup post: final",
+   "category": "automated",
+   "trigger": "manager publishes the lineup",
+   "schedule": "on lineup save",
+   "destination": [
+    "match_notifications"
+   ],
+   "flag": "matchNight",
+   "level": "public",
+   "source": "bot/events.js lineupEmbed()",
+   "related": [
+    "auto:checkin"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/lineup-4-3-3.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · MATCH NIGHT\n## 🧩 Lineup · 4-3-3\n-# League night · <t:1795387850:F> · <t:1795387850:R>"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# **GK**\n`GK ` **Kruger**"
+        },
+        {
+         "type": 10,
+         "content": "-# **MIDFIELD**\n`CM ` **Jez**"
+        },
+        {
+         "type": 10,
+         "content": "-# **ATTACK**\n`ST ` **Mike**"
+        },
+        {
+         "type": 10,
+         "content": "-# **BENCH · IN THE ORDER THEY ANSWERED**\n` 4` **Sam** · ✅ in\n` 5` **Lee** · ❔ maybe"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "⏱️ **Be lined up 10 minutes before the start.** There is a grace period of 5 to 10 minutes. After that we start without you.\n👥 **6 real players are needed to start.** AI players do not count; playoffs and other tournaments need 8. Fewer than 6 by the start time and the session is cancelled or rescheduled."
+        },
+        {
+         "type": 10,
+         "content": "-# 3 starting · 2 on the bench · Play Style per position in the Handbook"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/members.html#schedule-1",
+           "label": "Squad Hub"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:rushqueue-busy",
+   "name": "Rush queue board: groups in line",
+   "category": "automated",
+   "trigger": "/queue board, then every button press and the 1-minute cron",
+   "schedule": "kept as the newest message by the 1-minute cron",
+   "destination": [
+    "rush_queue (Organization channel purpose; the Control Center can pick others)"
+   ],
+   "flag": "rushQueue",
+   "level": "owner",
+   "source": "bot/rushqueue.js boardMessage()",
+   "control": "auto:rush-board",
+   "related": [
+    "slash:/queue"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH\n## 🔥 Rush queue\n-# Queue open since <t:1795300730:T> (<t:1795300730:R>)"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-rush.png?v=20"
+           },
+           "description": "Rush"
+          }
+         ]
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**SEARCHING NOW**  <@222>, <@333>\n-# In the queue: joined <t:1795300550:R> · Searching: since <t:1795301355:T> (<t:1795301355:R>)\n\n**NEXT**\n1. <@444> · needs 1 player · ~5 min\n-# In the queue: joined <t:1795300850:R> · Waiting: since <t:1795300850:T> (<t:1795300850:R>) · match failed 1×\n2. <@111>, <@555>, <@666> · ⏸ paused · ~10 min\n-# In the queue: joined <t:1795301150:R> · Waiting: since <t:1795301150:T> (<t:1795301150:R>)"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# 3 groups in line · the captain presses the buttons, the rest of the crew waits for the ping · times tick live in Discord"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:rq:join",
+           "label": "Join queue",
+           "emoji": {
+            "name": "➕"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:leave",
+           "label": "Leave",
+           "emoji": {
+            "name": "🚪"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:crew",
+           "label": "Edit my crew",
+           "emoji": {
+            "name": "👥"
+           }
+          },
+          {
+           "type": 2,
+           "style": 1,
+           "custom_id": "pf:rq:search",
+           "label": "Searching now",
+           "emoji": {
+            "name": "🔎"
+           }
+          },
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:rq:found",
+           "label": "Match found",
+           "emoji": {
+            "name": "✅"
+           }
+          }
+         ]
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:failed",
+           "label": "Match failed",
+           "emoji": {
+            "name": "⚠️"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:need",
+           "label": "Need a player",
+           "emoji": {
+            "name": "🙋"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:pass",
+           "label": "Pass captain",
+           "emoji": {
+            "name": "🎖️"
+           }
+          },
+          {
+           "type": 2,
+           "style": 4,
+           "custom_id": "pf:rq:report",
+           "label": "Report",
+           "emoji": {
+            "name": "📢"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:rushqueue-empty",
+   "name": "Rush queue board: empty",
+   "category": "automated",
+   "trigger": "nobody in the queue",
+   "schedule": "kept as the newest message by the 1-minute cron",
+   "destination": [
+    "rush_queue (Organization channel purpose; the Control Center can pick others)"
+   ],
+   "flag": "rushQueue",
+   "level": "owner",
+   "source": "bot/rushqueue.js boardMessage()",
+   "control": "auto:rush-board",
+   "related": [
+    "auto:rushqueue-busy"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH\n## 🔥 Rush queue\n-# One group searches at a time, in click order"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-rush.png?v=20"
+           },
+           "description": "Rush"
+          }
+         ]
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**Nobody is searching.** Press **Join queue** to go first."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# 0 groups in line · the captain presses the buttons, the rest of the crew waits for the ping · times tick live in Discord"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:rq:join",
+           "label": "Join queue",
+           "emoji": {
+            "name": "➕"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:leave",
+           "label": "Leave",
+           "emoji": {
+            "name": "🚪"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:crew",
+           "label": "Edit my crew",
+           "emoji": {
+            "name": "👥"
+           }
+          },
+          {
+           "type": 2,
+           "style": 1,
+           "custom_id": "pf:rq:search",
+           "label": "Searching now",
+           "emoji": {
+            "name": "🔎"
+           }
+          },
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:rq:found",
+           "label": "Match found",
+           "emoji": {
+            "name": "✅"
+           }
+          }
+         ]
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:failed",
+           "label": "Match failed",
+           "emoji": {
+            "name": "⚠️"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:need",
+           "label": "Need a player",
+           "emoji": {
+            "name": "🙋"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:pass",
+           "label": "Pass captain",
+           "emoji": {
+            "name": "🎖️"
+           }
+          },
+          {
+           "type": 2,
+           "style": 4,
+           "custom_id": "pf:rq:report",
+           "label": "Report",
+           "emoji": {
+            "name": "📢"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:rushqueue-closed",
+   "name": "Rush queue board: closed after an idle hour",
+   "category": "automated",
+   "trigger": "the empty queue was idle for the idle hour (setting)",
+   "schedule": "kept as the newest message by the 1-minute cron",
+   "destination": [
+    "rush_queue (Organization channel purpose; the Control Center can pick others)"
+   ],
+   "flag": "rushQueue",
+   "level": "owner",
+   "source": "bot/rushqueue.js boardMessage()",
+   "control": "auto:rush-board",
+   "related": [
+    "auto:rushqueue-busy"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH\n## 🔥 Rush queue\n-# One group searches at a time, in click order"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-rush.png?v=20"
+           },
+           "description": "Rush"
+          }
+         ]
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**The queue is closed** after 60 min with nobody in it. Press **Join queue** to start it again."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# 0 groups in line · the captain presses the buttons, the rest of the crew waits for the ping · times tick live in Discord"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:rq:join",
+           "label": "Join queue",
+           "emoji": {
+            "name": "➕"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:leave",
+           "label": "Leave",
+           "emoji": {
+            "name": "🚪"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:crew",
+           "label": "Edit my crew",
+           "emoji": {
+            "name": "👥"
+           }
+          },
+          {
+           "type": 2,
+           "style": 1,
+           "custom_id": "pf:rq:search",
+           "label": "Searching now",
+           "emoji": {
+            "name": "🔎"
+           }
+          },
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:rq:found",
+           "label": "Match found",
+           "emoji": {
+            "name": "✅"
+           }
+          }
+         ]
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:failed",
+           "label": "Match failed",
+           "emoji": {
+            "name": "⚠️"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:need",
+           "label": "Need a player",
+           "emoji": {
+            "name": "🙋"
+           }
+          },
+          {
+           "type": 2,
+           "style": 2,
+           "custom_id": "pf:rq:pass",
+           "label": "Pass captain",
+           "emoji": {
+            "name": "🎖️"
+           }
+          },
+          {
+           "type": 2,
+           "style": 4,
+           "custom_id": "pf:rq:report",
+           "label": "Report",
+           "emoji": {
+            "name": "📢"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:rushqueue-stopped",
+   "name": "Rush queue board: stopped by a manager",
+   "category": "automated",
+   "trigger": "/queue stop",
+   "schedule": "kept as the newest message by the 1-minute cron",
+   "destination": [
+    "rush_queue (Organization channel purpose; the Control Center can pick others)"
+   ],
+   "flag": "rushQueue",
+   "level": "owner",
+   "source": "bot/rushqueue.js boardMessage()",
+   "control": "auto:rush-board",
+   "related": [
+    "auto:rushqueue-busy"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH\n## 🔥 Rush queue\n-# One group searches at a time, in click order"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-rush.png?v=20"
+           },
+           "description": "Rush"
+          }
+         ]
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**The queue is stopped.** A manager stopped it. A manager starts it again with `/queue start`."
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# 0 groups in line · the captain presses the buttons, the rest of the crew waits for the ping · times tick live in Discord"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 4,
+           "custom_id": "pf:rq:report",
+           "label": "Report",
+           "emoji": {
+            "name": "📢"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:rush-need",
+   "name": "Rush \"Need a player\" call",
+   "category": "automated",
+   "trigger": "the Need a player button on the queue board",
+   "schedule": "on action; closes by itself after the need window (setting)",
+   "destination": [
+    "rush_need (Organization channel purpose, falls back to rush_queue)"
+   ],
+   "flag": "rushQueue",
+   "level": "owner",
+   "source": "bot/rushqueue.js needMessage()",
+   "control": "auto:rush-need",
+   "related": [
+    "auto:rushqueue-busy"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 10,
+       "content": "<@&90001> <@555>"
+      },
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH\n## 🙋 A Rush lobby needs 1 player\n-# Closes <t:1795305050:R>"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-rush.png?v=20"
+           },
+           "description": "Rush"
+          }
+         ]
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**In the lobby** <@444> (1 of 5)\n**Players needed** 1\n**Positions** Centre back, Striker\n**Mode** Rush · 5v5\n**Queue** waiting, position 1\n**In** <@666>"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# Press I'm in and the captain <@444> is told. only the audience a manager set in the Control Center is pinged, never @everyone."
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 3,
+           "custom_id": "pf:rq:needin:444",
+           "label": "I'm in",
+           "emoji": {
+            "name": "🙋"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": [],
+      "roles": [
+       "90001"
+      ],
+      "users": [
+       "555"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:rushladder",
+   "name": "Rush leaderboard post (read from a photo)",
+   "category": "automated",
+   "trigger": "/rushladder scan, or a photo saved on the site",
+   "schedule": "on each confirmed photo",
+   "destination": [
+    "rush_board (Organization channel purpose)"
+   ],
+   "flag": "rushBoard",
+   "level": "owner",
+   "source": "bot/rushscan.js boardMessage()",
+   "related": [
+    "slash:/rushladder"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · RUSH LEADERBOARD\n## #2 ▲1 · 60,950 VP\n-# Season 2 · Day 31/42 · photo <t:1795279850:R>"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-rush.png?v=20"
+           },
+           "description": "Rush"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "```\n #  Club                  VP    AVG     Δ\n 1  Sample United     63,100   38.0  +700\n 2▶ Phoenix Fire      60,950   40.6+2,050\n 3  Rivals FC         60,700   39.3  +800\n 4  Night Owls        59,200   41.9  +600\n```"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**To #1** 2,150 VP behind Sample United (+1,350 since the last photo)\n**Behind us** Rivals FC −250 VP (+1,250)"
+        },
+        {
+         "type": 10,
+         "content": "**Since the last photo (12h)** +2,050 VP · 0 matches"
+        },
+        {
+         "type": 10,
+         "content": "**VP trend** `▁▄█`   **Rank** #4 → #3 → #2"
+        },
+        {
+         "type": 10,
+         "content": "**Pace** 160.4 VP/h · Sample United: 79.2 · Rivals FC: 79.2"
+        },
+        {
+         "type": 10,
+         "content": "**Projected finish** ~103,296 VP at this pace (11 days left)"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "• Up 1 place since the last photo. 🔥\n• At the current pace we pass Sample United in about 27h. Keep the tempo.\n• To finish ahead of Sample United we need about 2,097 VP a day for the remaining 11 days."
+        },
+        {
+         "type": 10,
+         "content": "-# Photo by Mike · Numbers are read from the photo and checked"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/rushboard.html",
+           "label": "Full leaderboard and charts"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:seasoncard",
+   "name": "Season card post (@here)",
+   "category": "automated",
+   "trigger": "/seasoncard scan → Save, or a card saved on the site",
+   "schedule": "on each confirmed card",
+   "destination": [
+    "season_cards (Organization channel purpose)"
+   ],
+   "flag": "seasonCards",
+   "level": "owner",
+   "source": "bot/rushscan.js seasonCardMessage()",
+   "related": [
+    "slash:/seasoncard"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 10,
+       "content": "@here <@222>"
+      },
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · SEASON 2 RUSH CARD\n## Mike\n-# Elite · Phoenix Fire"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-season.png?v=20"
+           },
+           "description": "Season card"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**🎮 Matches** 184\n**🏆 Wins** 121 (66%)\n**⚽ Goals** 263 (1.43 per match)\n**🔥 Contribution** 7,420 VP · 12.2% of the club's VP"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "**#2** by VP · **#1** by win rate · **#3** by goals — of 9 cards in"
+        },
+        {
+         "type": 10,
+         "content": "-# Read from the member’s own screenshot and checked"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/seasoncards.html",
+           "label": "Season rankings"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": [
+       "everyone"
+      ],
+      "users": [
+       "222"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:stream-live",
+   "name": "Stream alert: live now",
+   "category": "automated",
+   "trigger": "cron: a /streamalerts source goes live or uploads",
+   "schedule": "every 10 min",
+   "destination": [
+    "the channel chosen in /streamalerts add"
+   ],
+   "flag": "streamAlerts",
+   "level": "owner",
+   "source": "bot/streamalerts.js",
+   "related": [
+    "slash:/streamalerts"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 4972682,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · LIVE · TWITCH\n### 🔴 Phoenix Fire is live\n-# Sample · Division rivals night"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "https://static-cdn.jtvnw.net/previews-ttv/live_user_kingmitch93-1280x720.jpg?t=29921690"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**Where** Twitch\n**Channel** kingmitch93\n**Status** 🟢 On air\n**Playing** EA SPORTS FC\n**Viewers** 42 when posted"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# Picture and viewers are a snapshot from when this was posted · drop in and say hello"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/watch.html",
+           "label": "Watch on the site"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://www.twitch.tv/kingmitch93",
+           "label": "Open Twitch"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:stream-offline",
+   "name": "Stream alert: channel card (offline)",
+   "category": "automated",
+   "trigger": "cron: a /streamalerts source goes live or uploads",
+   "schedule": "every 10 min",
+   "destination": [
+    "the channel chosen in /streamalerts add"
+   ],
+   "flag": "streamAlerts",
+   "level": "owner",
+   "source": "bot/streamalerts.js",
+   "related": [
+    "auto:stream-live"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · CHANNEL · TWITCH\n### 🔴 Phoenix Fire on Twitch\n-# Not live right now"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-channel.png?v=20"
+           }
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**Where** Twitch\n**Channel** kingmitch93\n**Status** ⚪ Offline"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 10,
+         "content": "-# Follow the channel to catch the next stream"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "http://localhost:4321/watch.html",
+           "label": "Watch on the site"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://www.twitch.tv/kingmitch93",
+           "label": "Open Twitch"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:stream-video",
+   "name": "Stream alert: new video",
+   "category": "automated",
+   "trigger": "cron: a /streamalerts source goes live or uploads",
+   "schedule": "every 10 min",
+   "destination": [
+    "the channel chosen in /streamalerts add"
+   ],
+   "flag": "streamAlerts",
+   "level": "owner",
+   "source": "bot/streamalerts.js",
+   "related": [
+    "slash:/streamalerts"
+   ],
+   "how": "rebuilt",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "-# PHOENIX FIRE · NEW VIDEO · CONTRIBUTOR\n### Sample · Best CAM build for FC 27 Pro Clubs\n-# A contributor"
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "https://i.ytimg.com/vi/sampleVid001/hqdefault.jpg"
+           },
+           "description": "Sample · Best CAM build for FC 27 Pro Clubs"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**Where** YouTube\n**Type** Video"
+        },
+        {
+         "type": 14,
+         "divider": true,
+         "spacing": 1
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://www.youtube.com/watch?v=sampleVid001",
+           "label": "Watch"
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://www.youtube.com/@sample",
+           "label": "Channel"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto:result-panel",
+   "name": "Match result post (score + field cards)",
+   "category": "automated",
+   "trigger": "GitHub Action: a new home match is fetched",
+   "schedule": "every update run (post-results.mjs)",
+   "destination": [
+    "match_results"
+   ],
+   "flag": "discordMatch",
+   "level": "members",
+   "source": "scripts/lib/resultpost.mjs",
+   "related": [
+    "auto:result-webhook"
+   ],
+   "how": "real",
+   "bodies": [
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "**`PHOENIX FIRE`** · PLAYOFF"
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "-# PHOENIX FIRE · MATCH CENTRE · PLAYOFF\n## ⚽ PHOENIX FIRE 5–1 Orbiaans Elftal\n-# <t:1792184216:f> · Win"
+          }
+         ],
+         "accessory": {
+          "type": 11,
+          "media": {
+           "url": "attachment://crest.png"
+          }
+         }
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-match.png?v=20"
+           },
+           "description": "Match centre"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**⚽ Goals** ed44ed ×2, xEthxnH-_-, SamESKO4 ×2\n**🎯 Assists** ed44ed ×2, xEthxnH-_-, SamESKO4\n**⭐ Man of the match** ed44ed (10.0)\n**📈 Top rated** ed44ed (10.0)"
+        },
+        {
+         "type": 10,
+         "content": "-# Pick your name below to see your own match"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 3,
+           "custom_id": "norex:mm:108778690720128",
+           "placeholder": "📊 Show my match – pick your player",
+           "min_values": 1,
+           "max_values": 1,
+           "options": [
+            {
+             "label": "ed44ed",
+             "value": "1761731510",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 10.0 · ⚽ 2 · 🎯 2"
+            },
+            {
+             "label": "SamESKO4",
+             "value": "1006486784243",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 10.0 · ⚽ 2 · 🎯 1"
+            },
+            {
+             "label": "xEthxnH-_-",
+             "value": "1812822388",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 8.5 · ⚽ 1 · 🎯 1"
+            },
+            {
+             "label": "Two_K_Two",
+             "value": "1008400524782",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 8.0"
+            },
+            {
+             "label": "Ibekayne",
+             "value": "1696400622",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.8"
+            },
+            {
+             "label": "WelshJordyy-",
+             "value": "1006893729962",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.7"
+            },
+            {
+             "label": "leo77romano",
+             "value": "1005706168629",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.5"
+            },
+            {
+             "label": "rubNiyo",
+             "value": "245256219",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.3"
+            },
+            {
+             "label": "NotAnas_99",
+             "value": "1913405813",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.7"
+            },
+            {
+             "label": "HristoNL",
+             "value": "1006208965101",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.4"
+            },
+            {
+             "label": "kingmitch93",
+             "value": "182169169",
+             "emoji": {
+              "name": "🔴"
+             },
+             "description": "Rating 4.5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 1,
+           "custom_id": "norex:mme:108778690720128",
+           "label": "My match",
+           "emoji": {
+            "name": "🙋"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://devroadtosucces15-boop.github.io/Phoenix-Fire/matches/108778690720128.html",
+           "label": "Match page",
+           "emoji": {
+            "name": "📋"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     },
+     "files": [
+      {
+       "name": "crest.png",
+       "size": 61529
+      }
+     ]
+    },
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "**`PHOENIX FIRE`** · PLAYOFF"
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "-# PHOENIX FIRE · MATCH CENTRE · PLAYOFF\n## ⚽ PHOENIX FIRE 2–0 Fenerbahce 07\n-# <t:1792185579:f> · Win"
+          }
+         ],
+         "accessory": {
+          "type": 11,
+          "media": {
+           "url": "attachment://crest.png"
+          }
+         }
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-match.png?v=20"
+           },
+           "description": "Match centre"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**⚽ Goals** ed44ed ×2\n**🎯 Assists** rubNiyo, WelshJordyy-\n**⭐ Man of the match** leo77romano (9.6)\n**📈 Top rated** leo77romano (9.6)"
+        },
+        {
+         "type": 10,
+         "content": "-# Pick your name below to see your own match"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 3,
+           "custom_id": "norex:mm:108786811090224",
+           "placeholder": "📊 Show my match – pick your player",
+           "min_values": 1,
+           "max_values": 1,
+           "options": [
+            {
+             "label": "leo77romano",
+             "value": "1005706168629",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 9.6"
+            },
+            {
+             "label": "rubNiyo",
+             "value": "245256219",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 8.6 · 🎯 1"
+            },
+            {
+             "label": "ed44ed",
+             "value": "1761731510",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 8.2 · ⚽ 2"
+            },
+            {
+             "label": "Two_K_Two",
+             "value": "1008400524782",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.3"
+            },
+            {
+             "label": "NotAnas_99",
+             "value": "1913405813",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.2"
+            },
+            {
+             "label": "Ibekayne",
+             "value": "1696400622",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.1"
+            },
+            {
+             "label": "HristoNL",
+             "value": "1006208965101",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.0"
+            },
+            {
+             "label": "shamaMUC",
+             "value": "1007853901016",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.0"
+            },
+            {
+             "label": "xEthxnH-_-",
+             "value": "1812822388",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.9"
+            },
+            {
+             "label": "WelshJordyy-",
+             "value": "1006893729962",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.7 · 🎯 1"
+            },
+            {
+             "label": "SamESKO4",
+             "value": "1006486784243",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 1,
+           "custom_id": "norex:mme:108786811090224",
+           "label": "My match",
+           "emoji": {
+            "name": "🙋"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://devroadtosucces15-boop.github.io/Phoenix-Fire/matches/108786811090224.html",
+           "label": "Match page",
+           "emoji": {
+            "name": "📋"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     },
+     "files": [
+      {
+       "name": "crest.png",
+       "size": 61529
+      }
+     ]
+    },
+    {
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "**`PHOENIX FIRE`** · PLAYOFF"
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "-# PHOENIX FIRE · MATCH CENTRE · PLAYOFF\n## ⚽ PHOENIX FIRE 3–0 EL FetjeCorp\n-# <t:1792192162:f> · Win"
+          }
+         ],
+         "accessory": {
+          "type": 11,
+          "media": {
+           "url": "attachment://crest.png"
+          }
+         }
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-match.png?v=20"
+           },
+           "description": "Match centre"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**⚽ Goals** Goff915, kingmitch93, ShIzZq-\n**🎯 Assists** rubNiyo, WelshJordyy-\n**⭐ Man of the match** WelshJordyy- (8.0)\n**📈 Top rated** WelshJordyy- (8.0)"
+        },
+        {
+         "type": 10,
+         "content": "-# Pick your name below to see your own match"
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 3,
+           "custom_id": "norex:mm:109194865460423",
+           "placeholder": "📊 Show my match – pick your player",
+           "min_values": 1,
+           "max_values": 1,
+           "options": [
+            {
+             "label": "WelshJordyy-",
+             "value": "1006893729962",
+             "emoji": {
+              "name": "🟢"
+             },
+             "description": "Rating 8.0 · 🎯 1"
+            },
+            {
+             "label": "Goff915",
+             "value": "180231353",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.9 · ⚽ 1"
+            },
+            {
+             "label": "ShIzZq-",
+             "value": "1007050632765",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.3 · ⚽ 1"
+            },
+            {
+             "label": "Pain11x",
+             "value": "1008599408953",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.3"
+            },
+            {
+             "label": "rubNiyo",
+             "value": "245256219",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.2 · 🎯 1"
+            },
+            {
+             "label": "HristoNL",
+             "value": "1006208965101",
+             "emoji": {
+              "name": "🟡"
+             },
+             "description": "Rating 7.1"
+            },
+            {
+             "label": "kingmitch93",
+             "value": "182169169",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.9 · ⚽ 1"
+            },
+            {
+             "label": "Niko-the-Great",
+             "value": "179113036",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.8"
+            },
+            {
+             "label": "leo77romano",
+             "value": "1005706168629",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.6"
+            },
+            {
+             "label": "Two_K_Two",
+             "value": "1008400524782",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.6"
+            },
+            {
+             "label": "shamaMUC",
+             "value": "1007853901016",
+             "emoji": {
+              "name": "🟠"
+             },
+             "description": "Rating 6.1"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": 1,
+         "components": [
+          {
+           "type": 2,
+           "style": 1,
+           "custom_id": "norex:mme:109194865460423",
+           "label": "My match",
+           "emoji": {
+            "name": "🙋"
+           }
+          },
+          {
+           "type": 2,
+           "style": 5,
+           "url": "https://devroadtosucces15-boop.github.io/Phoenix-Fire/matches/109194865460423.html",
+           "label": "Match page",
+           "emoji": {
+            "name": "📋"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     },
+     "files": [
+      {
+       "name": "crest.png",
+       "size": 61529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "auto:result-webhook",
+   "name": "Match result post: webhook fallback (classic embed)",
+   "category": "automated",
+   "trigger": "result post when the bot token or discordMatch flag is off",
+   "schedule": "every update run",
+   "destination": [
+    "DISCORD_WEBHOOK channel"
+   ],
+   "flag": "discordMatch off",
+   "level": "n/a",
+   "status": "fallback only",
+   "source": "scripts/lib/resultpost.mjs",
+   "related": [
+    "auto:result-panel"
+   ],
+   "how": "real",
+   "bodies": [
+    {
+     "username": "PHOENIX FIRE",
+     "avatar_url": "https://devroadtosucces15-boop.github.io/Phoenix-Fire/assets/crest.png?v=phoenix2",
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "**`PHOENIX FIRE`** · PLAYOFF"
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "-# PHOENIX FIRE · MATCH CENTRE · PLAYOFF\n## ⚽ PHOENIX FIRE 5–1 Orbiaans Elftal\n-# <t:1792184216:f> · Win"
+          }
+         ],
+         "accessory": {
+          "type": 11,
+          "media": {
+           "url": "attachment://crest.png"
+          }
+         }
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-match.png?v=20"
+           },
+           "description": "Match centre"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**⚽ Goals** ed44ed ×2, xEthxnH-_-, SamESKO4 ×2\n**🎯 Assists** ed44ed ×2, xEthxnH-_-, SamESKO4\n**⭐ Man of the match** ed44ed (10.0)\n**📈 Top rated** ed44ed (10.0)"
+        },
+        {
+         "type": 10,
+         "content": "-# Pick your name below to see your own match"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     },
+     "files": [
+      {
+       "name": "crest.png",
+       "size": 61529
+      }
+     ]
+    },
+    {
+     "username": "PHOENIX FIRE",
+     "avatar_url": "https://devroadtosucces15-boop.github.io/Phoenix-Fire/assets/crest.png?v=phoenix2",
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "**`PHOENIX FIRE`** · PLAYOFF"
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "-# PHOENIX FIRE · MATCH CENTRE · PLAYOFF\n## ⚽ PHOENIX FIRE 2–0 Fenerbahce 07\n-# <t:1792185579:f> · Win"
+          }
+         ],
+         "accessory": {
+          "type": 11,
+          "media": {
+           "url": "attachment://crest.png"
+          }
+         }
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-match.png?v=20"
+           },
+           "description": "Match centre"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**⚽ Goals** ed44ed ×2\n**🎯 Assists** rubNiyo, WelshJordyy-\n**⭐ Man of the match** leo77romano (9.6)\n**📈 Top rated** leo77romano (9.6)"
+        },
+        {
+         "type": 10,
+         "content": "-# Pick your name below to see your own match"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     },
+     "files": [
+      {
+       "name": "crest.png",
+       "size": 61529
+      }
+     ]
+    },
+    {
+     "username": "PHOENIX FIRE",
+     "avatar_url": "https://devroadtosucces15-boop.github.io/Phoenix-Fire/assets/crest.png?v=phoenix2",
+     "flags": 32768,
+     "components": [
+      {
+       "type": 17,
+       "accent_color": 15230234,
+       "components": [
+        {
+         "type": 10,
+         "content": "**`PHOENIX FIRE`** · PLAYOFF"
+        },
+        {
+         "type": 9,
+         "components": [
+          {
+           "type": 10,
+           "content": "-# PHOENIX FIRE · MATCH CENTRE · PLAYOFF\n## ⚽ PHOENIX FIRE 3–0 EL FetjeCorp\n-# <t:1792192162:f> · Win"
+          }
+         ],
+         "accessory": {
+          "type": 11,
+          "media": {
+           "url": "attachment://crest.png"
+          }
+         }
+        },
+        {
+         "type": 12,
+         "items": [
+          {
+           "media": {
+            "url": "http://localhost:4321/cards/banner-match.png?v=20"
+           },
+           "description": "Match centre"
+          }
+         ]
+        },
+        {
+         "type": 10,
+         "content": "**⚽ Goals** Goff915, kingmitch93, ShIzZq-\n**🎯 Assists** rubNiyo, WelshJordyy-\n**⭐ Man of the match** WelshJordyy- (8.0)\n**📈 Top rated** WelshJordyy- (8.0)"
+        },
+        {
+         "type": 10,
+         "content": "-# Pick your name below to see your own match"
+        }
+       ]
+      }
+     ],
+     "allowed_mentions": {
+      "parse": []
+     },
+     "files": [
+      {
+       "name": "crest.png",
+       "size": 61529
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "failures": []
+}

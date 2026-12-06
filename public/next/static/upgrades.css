@@ -1,0 +1,270 @@
+/* Upgrade pack: the "Upgrade" versions from the animation lab (the Phoenix Motion and Hub Plan artifact), offered in the Theme Studio as look b
+   (Upgrade) and look c (Upgrade, quiet) of a component. Nothing applies until the owner picks one: every rule hangs on a data-st attribute.
+   The behaviour (the spring rig, the ripple) is next/static/upgrades.js. Timings, curves and layers are the lab's, unchanged.
+   Player card (A): tilt, foil, soft highlight, breathing glow, sweeping shine, drag with spring-back, shadow that moves away from the light.
+   Buttons (B): squeeze on press, inner light, a ripple from the finger. Quiet = the same, softer: less tilt, no foil colours, no ripple. */
+html[data-st-playercard=b]{--upk:1}
+html[data-st-playercard=c]{--upk:.5}
+/* the card body: one transform from the rig (drag + lean + press) in place of the site's own tilt */
+html[data-st-playercard] .pc-card[data-up]{--rx:0deg;--ry:0deg;--tx:0px;--ty:0px;--sx:0;--sy:0;--ang:0deg;--mag:0;--press:0;--upg:243,201,92;
+  filter:none!important;transform:translate3d(var(--tx),var(--ty),0) perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 - var(--press)*.025))!important;
+  touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+html[data-st-playercard] .pc-card[data-up].drag{cursor:grabbing}
+html[data-st-playercard] .pc-card[data-up].t-silver{--upg:205,214,228}
+html[data-st-playercard] .pc-card[data-up].t-bronze{--upg:226,160,112}
+html[data-st-playercard] .pc-card[data-up].t-icon{--upg:130,222,255}
+html[data-st-playercard] .pc-card[data-up].dark{--upg:150,170,205}
+html[data-st-playercard] .pc-card[data-up] :is(.glare,.gloss){display:none!important}
+/* layers: each owns one effect and reads the one tilt value */
+html[data-st-playercard] .pc-card[data-up] .up-shadow{position:absolute;left:6%;right:6%;bottom:-7%;height:12%;background:radial-gradient(ellipse at center,rgba(0,0,0,.7),transparent 70%);transform:translate3d(calc(var(--sx)*-30px),calc(var(--sy)*-12px),0) scale(calc(1 + var(--mag)*.14));opacity:calc(.9 - var(--mag)*.2);pointer-events:none;z-index:-2;will-change:transform}
+html[data-st-playercard] .pc-card[data-up] .up-glow{position:absolute;inset:-12%;border-radius:40%;background:radial-gradient(closest-side,rgba(var(--upg),.9),rgba(var(--upg),.35) 55%,rgba(var(--upg),0) 78%);animation:upGlow 3.2s ease-in-out infinite;opacity:calc((.55 + var(--mag)*.4)*var(--upk,1));transform:translate3d(calc(var(--sx)*-10px),calc(var(--sy)*-10px),0);pointer-events:none;z-index:-1}
+html[data-st-playercard] .pc-card[data-up] .up-lay{position:absolute;inset:0;clip-path:polygon(8.7% 2%,91.3% 2%,97.3% 6.2%,97.3% 86.2%,50% 98.6%,2.7% 86.2%,2.7% 6.2%);overflow:hidden;pointer-events:none;z-index:2}
+html[data-st-playercard] .pc-card[data-up] .up-foil{position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 30%,rgba(255,120,200,.55) 38%,rgba(255,230,120,.8) 46%,rgba(120,255,220,.55) 54%,rgba(120,160,255,.5) 60%,transparent 70%);mix-blend-mode:color-dodge;transform:translate3d(calc(var(--sx)*18%),calc(var(--sy)*18%),0) rotate(var(--ang));opacity:calc((.1 + var(--mag)*.55)*var(--upk,1));will-change:transform,opacity}
+html[data-st-playercard] .pc-card[data-up] .up-spec{position:absolute;inset:-30%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%);mix-blend-mode:soft-light;transform:translate3d(calc(var(--sx)*-36%),calc(var(--sy)*-36%),0);opacity:calc((.3 + var(--mag)*.6)*var(--upk,1));will-change:transform,opacity}
+html[data-st-playercard] .pc-card[data-up] .up-shine{position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);animation:upShine 4.2s ease-in-out infinite;opacity:var(--upk,1)}
+html[data-st-playercard] .pc-card[data-up] .up-sweep{position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);transform:translate3d(-120%,0,0);opacity:0}
+@keyframes upGlow{50%{scale:1.07}}
+@keyframes upShine{0%,45%{transform:translate3d(-120%,0,0)}100%{transform:translate3d(120%,0,0)}}
+/* crest, number and name float above the face, so there is depth */
+html[data-st-playercard] .pc-card[data-up] :is(.ovr,.pos,.crestm,.name,.arch,.stats){z-index:3}
+html[data-st-playercard] .pc-card[data-up] .crestm{transform:translate3d(calc(var(--sx)*-9px),calc(var(--sy)*-9px),0);filter:drop-shadow(0 4px 6px rgba(60,30,0,.35))}
+html[data-st-playercard] .pc-card[data-up] .ovr{transform:translate3d(calc(var(--sx)*-4px),calc(var(--sy)*-4px),0)}
+html[data-st-playercard] .pc-card[data-up] .name{transform:translate3d(calc(var(--sx)*-5px),calc(var(--sy)*-5px),0)}
+/* the stats: smaller, dimmer, with room between them, so the face stays calm */
+html[data-st-playercard] .pc-card[data-up] .stats{opacity:.66;gap:calc(var(--s)*7px) 0;transition:opacity .25s}
+html[data-st-playercard] .pc-card[data-up]:hover .stats,html[data-st-playercard] .pc-card[data-up].drag .stats{opacity:.9}
+html[data-st-playercard] .pc-card[data-up] .stats b{font-size:calc(var(--s)*14.5px);font-weight:600}
+html[data-st-playercard] .pc-card[data-up] .stats span{font-size:calc(var(--s)*7.5px);letter-spacing:.12em;opacity:.8}
+/* motion off or reduced: the card sits still, the glow and shine stop */
+@media(prefers-reduced-motion:reduce){html[data-st-playercard] .pc-card[data-up] :is(.up-glow,.up-shine){animation:none}}
+html[data-motion=off][data-st-playercard] .pc-card[data-up] :is(.up-glow,.up-shine){animation:none}
+
+/* ---------- buttons: squeeze, inner light, ripple ---------- */
+html[data-st-buttonfx] .btn{overflow:hidden;transition:transform .16s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+html[data-st-buttonfx] .btn:active,html[data-st-buttonfx] .btn.dn{transform:scale(.95)!important}
+html[data-st-buttonfx] .btn:after{content:"";position:absolute;inset:0;width:auto;left:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%);opacity:0;transition:opacity .15s;transform:none;animation:none}
+html[data-st-buttonfx=b] .btn:hover:after{opacity:.6}
+html[data-st-buttonfx] .btn:active:after,html[data-st-buttonfx] .btn.dn:after{opacity:1}
+html[data-st-buttonfx=c] .btn:after{opacity:0!important}
+html[data-st-buttonfx] .btn .up-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;width:20px;height:20px;margin:-10px 0 0 -10px}
+html[data-st-buttonfx] .btn.up-buzz{animation:upBuzz .28s linear}
+@keyframes upBuzz{0%,100%{transform:translate3d(0,0,0)}15%{transform:translate3d(-4px,0,0)}35%{transform:translate3d(4px,0,0)}55%{transform:translate3d(-3px,0,0)}75%{transform:translate3d(2px,0,0)}}
+@media(prefers-reduced-motion:reduce){html[data-st-buttonfx] .btn{transition:none}}
+
+/* ---------- tiles, switches, chips (lab family N): lift on hover, squeeze on press, a knob that stretches ---------- */
+html[data-st-tilefx] :is(.tile,.panel.tilt-ok,.chip,.rchip){transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s;-webkit-tap-highlight-color:transparent}
+html[data-st-tilefx=b] .tile:hover{transform:translate3d(0,-3px,0)}
+html[data-st-tilefx] :is(.tile,.chip,.rchip):active{transform:scale(.96)!important}
+html[data-st-tilefx=c] .tile:hover{transform:translate3d(0,-1.5px,0)}
+html[data-st-tilefx] .cc-sw:active span:after{width:34px}
+html[data-st-tilefx=b] .cc-sw span:after{transition:transform .42s cubic-bezier(.34,1.56,.64,1),width .14s}
+html[data-st-tilefx=c] .cc-sw:active span:after{width:28px}
+@media(prefers-reduced-motion:reduce){html[data-st-tilefx] :is(.tile,.chip,.rchip){transition:none}}
+html[data-motion=off][data-st-tilefx] :is(.tile,.chip,.rchip){transition:none}
+
+/* ---------- status accents (lab family S): bell ring, number roll, flame swell, tap ripple ---------- */
+html[data-st-statusfx] .up-ring{animation:upRing .8s ease-out}
+html[data-st-statusfx] .up-pop{animation:upPop .36s cubic-bezier(.34,1.56,.64,1)}
+html[data-st-statusfx] .up-roll{animation:upRoll .32s cubic-bezier(.34,1.56,.64,1)}
+html[data-st-statusfx=b] :is(.flame,.flm,.hot):hover{animation:upSwell .42s cubic-bezier(.34,1.56,.64,1)}
+html[data-st-statusfx] :is(.chip,.tile) .up-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);pointer-events:none;width:20px;height:20px;margin:-10px 0 0 -10px}
+html[data-st-statusfx] :is(.chip,.tile){position:relative;overflow:hidden}
+@keyframes upRing{0%,100%{transform:rotate(0)}15%{transform:rotate(22deg)}30%{transform:rotate(-18deg)}50%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}}
+@keyframes upPop{50%{transform:scale(1.35)}}
+@keyframes upRoll{0%{transform:translate3d(0,14px,0);opacity:0}100%{transform:none;opacity:1}}
+@keyframes upSwell{50%{transform:scale(1.35) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){html[data-st-statusfx] :is(.up-ring,.up-pop,.up-roll){animation:none}}
+html[data-motion=off][data-st-statusfx] :is(.up-ring,.up-pop,.up-roll){animation:none}
+html[data-st-statusfx=c] .up-ring{animation-duration:.5s}
+html[data-st-statusfx=c] .up-pop{animation-name:upPopQ}
+@keyframes upPopQ{50%{transform:scale(1.15)}}
+
+/* ---------- dock and tab bar (lab family F): a gliding pill, a hopping icon, a springy ring, a swelling dial item ---------- */
+html[data-st-dockfx] .tabbar .up-pill{position:absolute;pointer-events:none;z-index:0;border-radius:16px;background:linear-gradient(180deg,rgba(239,207,122,.3),rgba(239,207,122,.08));box-shadow:0 0 14px rgba(232,101,26,.28);will-change:transform}
+html[data-st-dockfx] .tabbar a:not(.key){z-index:1}
+html[data-st-dockfx] .tabbar a:not(.key).on{background:none;box-shadow:none;border-color:transparent}
+html[data-st-dockfx=b] .dk-di{transition:scale .22s cubic-bezier(.2,1.15,.3,1)}
+html[data-st-dockfx=b] .dk-di.on{scale:1.18}
+html[data-st-dockfx=c] .dk-di.on{scale:1.08}
+html[data-st-dockfx] .dk-ring.pressed{scale:.9}
+html[data-st-dockfx] .dk-ring .dk-bar{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){html[data-st-dockfx] :is(.dk-di,.dk-ring .dk-bar){transition:none}html[data-st-dockfx] .tabbar .up-pill{display:none}html[data-st-dockfx] .tabbar a:not(.key).on{background:linear-gradient(180deg,rgba(239,207,122,.42),rgba(239,207,122,.12) 62%,rgba(0,0,0,.14))}}
+html[data-motion=off][data-st-dockfx] :is(.dk-di,.dk-ring .dk-bar){transition:none}
+html[data-motion=off][data-st-dockfx] .tabbar .up-pill{display:none}
+html[data-motion=off][data-st-dockfx] .tabbar a:not(.key).on{background:linear-gradient(180deg,rgba(239,207,122,.42),rgba(239,207,122,.12) 62%,rgba(0,0,0,.14))}
+
+/* ---------- dialogs, sheets, toasts (lab family I): no blur behind a dialog, springy toasts and sheets, flick to dismiss ---------- */
+html[data-st-overlayfx] .ph-dialog{backdrop-filter:none;background:rgba(10,7,5,.78)}
+html[data-st-overlayfx=b] .ph-notice{animation:upToastIn .42s cubic-bezier(.2,1.15,.3,1) both;touch-action:pan-y}
+html[data-st-overlayfx=c] .ph-notice{animation:upToastIn .3s cubic-bezier(.2,.8,.2,1) both;touch-action:pan-y}
+html[data-st-overlayfx] .ph-notice.up-drag{animation-play-state:paused;transition:none}
+html[data-st-overlayfx] .ph-notice.up-drag .ph-n-bar{animation-play-state:paused}
+html[data-st-overlayfx=b] .ph-notice:not(:last-child){scale:.96}
+@media(max-width:820px){html[data-st-overlayfx=b] .br-modal>.br-sheet{animation:upSheetIn .48s cubic-bezier(.2,1.15,.3,1) both}html[data-st-overlayfx=c] .br-modal>.br-sheet{animation:upSheetIn .3s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes upToastIn{from{opacity:0;transform:translate3d(0,24px,0) scale(.9)}}
+@keyframes upSheetIn{from{transform:translate3d(0,100%,0)}}
+@media(prefers-reduced-motion:reduce){html[data-st-overlayfx] :is(.ph-notice,.br-modal>.br-sheet){animation-duration:.01s}}
+html[data-motion=off][data-st-overlayfx] :is(.ph-notice,.br-modal>.br-sheet){animation-duration:.01s}
+
+/* ---------- charts and numbers (lab family K): bars reveal without re-laying out, the ring eases out, orbs pop in a cascade, a dot draws the line ---------- */
+html[data-st-vizfx=b] .wx .tbl .bar i{animation:upBar .9s cubic-bezier(.2,.8,.2,1) both}
+html[data-st-vizfx=c] .wx .tbl .bar i{animation:upBar .5s cubic-bezier(.2,.8,.2,1) both}
+html[data-st-vizfx] .wx .tile.ring .v{animation-duration:1.2s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html[data-st-vizfx] .wx .fo{animation:upOrb .42s cubic-bezier(.2,.8,.2,1) both}
+html[data-st-vizfx] .wx .fo:nth-child(1){animation-delay:.3s!important}
+html[data-st-vizfx] .wx .fo:nth-child(2){animation-delay:.36s!important}
+html[data-st-vizfx] .wx .fo:nth-child(3){animation-delay:.42s!important}
+html[data-st-vizfx] .wx .fo:nth-child(4){animation-delay:.48s!important}
+html[data-st-vizfx] .wx .fo:nth-child(5){animation-delay:.54s!important}
+html[data-st-vizfx] .wx .fo:nth-child(n+6){animation-delay:.6s!important}
+html[data-st-vizfx] .up-dot{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px #efcf7a;pointer-events:none;opacity:0}
+html[data-st-vizfx=c] .wx .fo{animation-name:upOrbQ}
+@keyframes upBar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upOrb{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+@keyframes upOrbQ{from{opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){html[data-st-vizfx] :is(.wx .tbl .bar i,.wx .fo,.wx .tile.ring .v){animation-duration:.01s;animation-delay:0s!important}html[data-st-vizfx] .up-dot{display:none}}
+html[data-motion=off][data-st-vizfx] :is(.wx .tbl .bar i,.wx .fo,.wx .tile.ring .v){animation-duration:.01s;animation-delay:0s!important}
+html[data-motion=off][data-st-vizfx] .up-dot{display:none}
+
+/* ---------- hub entrance (lab family C): the doors and the crest are in fx.js (kind "lockerup"); here the cover colour and the card that rises ---------- */
+html[data-st-hubfx][data-tin=lockerup]:before{background:linear-gradient(90deg,#3b4350,#2a3038 45%,#222830 49.6%,#0b0f16 49.6% 50.4%,#222830 50.4%,#2a3038 55%,#3b4350)}
+html[data-st-hubfx=b] .pc-hero{animation:upRise .48s cubic-bezier(.2,1.15,.3,1) .06s both}
+html[data-st-hubfx=c] .pc-hero{animation:upRise .4s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes upRise{from{opacity:0;transform:translate3d(0,46px,0) scale(.9)}}
+@media(prefers-reduced-motion:reduce){html[data-st-hubfx] .pc-hero{animation:none}}
+html[data-motion=off][data-st-hubfx] .pc-hero{animation:none}
+
+/* ---------- scrolling (lab family D): everything visible at rest, rows lean and scale near the middle, the header shrinks, a progress line fills ---------- */
+html[data-st-scrollfx].mx :is(.rv-g>*,.reveal,.rv-c){opacity:1;transform:none;clip-path:none}
+html[data-st-scrollfx] :is(.rv-g>*,.rcard,.rrow){translate:0 var(--up-dy,0px);scale:var(--up-s,1);will-change:translate,scale}
+html[data-st-scrollfx] .bar .lg{transform-origin:0 50%;scale:calc(1 - var(--up-hk,0)*.2)}
+html[data-st-scrollfx] .bar{background-color:rgba(10,7,5,calc(.82 + var(--up-hk,0)*.14))}
+html[data-st-scrollfx] .up-pg{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--red),var(--gold,var(--red)));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+html[data-st-scrollfx] .sm-bar{display:none}
+html[data-st-scrollfx=b] :is(.rcard,.rrow){opacity:var(--up-o,1)}
+html[data-st-scrollfx=c] .up-pg{height:2px;opacity:.8}
+@media(prefers-reduced-motion:reduce){html[data-st-scrollfx] :is(.rv-g>*,.rcard,.rrow){translate:none;scale:none}html[data-st-scrollfx] .bar .lg{scale:none}}
+html[data-motion=off][data-st-scrollfx] :is(.rv-g>*,.rcard,.rrow){translate:none;scale:none}
+html[data-motion=off][data-st-scrollfx] .bar .lg{scale:none}
+
+/* ---------- tap reactions (lab family E): the picked chip glides in, the rest soften, bars slide, the dot springs, numbers roll ---------- */
+html[data-st-tapfx] .chip{transition:background-color .4s,color .3s,opacity .3s,scale .3s}
+html[data-st-tapfx=b] :has(>.chip.on)>.chip:not(.on){opacity:.6;scale:.97}
+html[data-st-tapfx=b] :has(>.chip.on)>.chip:not(.on):hover{opacity:1}
+html[data-st-tapfx] :is(.wx .tbl .bar i,.st i){transition:width .6s cubic-bezier(.2,.9,.2,1)}
+html[data-st-tapfx=b] :is(.pitch b,.pitch .dot){transition:left .52s cubic-bezier(.3,1.3,.5,1),top .52s cubic-bezier(.3,1.3,.5,1)}
+html[data-st-tapfx=c] :is(.pitch b,.pitch .dot){transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
+html[data-st-tapfx] .up-roll2{animation:upRoll .32s cubic-bezier(.34,1.56,.64,1)}
+html[data-st-tapfx=c] .up-roll2{animation-name:upRollQ}
+@keyframes upRollQ{from{transform:translate3d(0,6px,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){html[data-st-tapfx] :is(.chip,.wx .tbl .bar i,.st i,.pitch b,.up-roll2){transition:none;animation:none}}
+html[data-motion=off][data-st-tapfx] :is(.chip,.wx .tbl .bar i,.st i,.pitch b,.up-roll2){transition:none;animation:none}
+
+/* ---------- menus (lab family G): the panel grows from its button, items drop in one by one, the page dims, a highlight follows the pointer ---------- */
+html[data-st-menufx] .up-scrim{position:fixed;inset:0;z-index:69;background:rgba(10,7,5,.5);opacity:0;pointer-events:none;transition:opacity .22s}
+html[data-st-menufx] .up-scrim.on{opacity:1;pointer-events:auto}
+html[data-st-menufx=c] .up-scrim{background:rgba(10,7,5,.3)}
+html[data-st-menufx=b] .fx-orb .ob{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+html[data-st-menufx=b] .fx-orb.open .ob{transform:rotate(90deg)}
+html[data-st-menufx] .fx-orb.open .fan a{transition-delay:calc(var(--k)*38ms + 90ms)}
+html[data-st-menufx=c] .fx-orb.open .fan a{transition-delay:calc(var(--k)*20ms)}
+html[data-st-menufx=b] .fx-isl .il{transition:opacity .22s,transform .38s cubic-bezier(.2,1.15,.3,1)}
+html[data-st-menufx=c] .fx-isl .il{transition:opacity .2s,transform .26s cubic-bezier(.2,.8,.2,1)}
+html[data-st-menufx=b] .fx-isl.open .il a{animation:upDrop .26s cubic-bezier(.2,.8,.2,1) both}
+html[data-st-menufx=b] .fx-isl.open .il a:nth-child(2){animation-delay:.13s}
+html[data-st-menufx=b] .fx-isl.open .il a:nth-child(3){animation-delay:.17s}
+html[data-st-menufx=b] .fx-isl.open .il a:nth-child(4){animation-delay:.21s}
+html[data-st-menufx=b] .fx-isl.open .il a:nth-child(n+5){animation-delay:.25s}
+html[data-st-menufx] .il .up-hl{position:absolute;left:0;top:0;border-radius:14px;background:rgba(255,255,255,.1);pointer-events:none;opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .15s,width .22s,height .22s}
+@keyframes upDrop{from{opacity:0;transform:translate3d(0,-8px,0)}}
+@media(prefers-reduced-motion:reduce){html[data-st-menufx] :is(.fx-orb .ob,.fx-isl .il,.fx-isl .il a,.up-scrim,.il .up-hl){transition:none;animation:none}}
+html[data-motion=off][data-st-menufx] :is(.fx-orb .ob,.fx-isl .il,.fx-isl .il a,.up-scrim,.il .up-hl){transition:none;animation:none}
+
+/* ---------- page transitions (lab family H): the cover colour while the next page loads (the sweep and slide are in fx.js, kind "ember") ---------- */
+html[data-st-pagefx][data-tin=ember]:before{background:#0b0f16}
+html[data-st-pagefx=b][data-tin=ember]:after,html[data-st-pagefx=c][data-tin=ember]:after{opacity:0}
+html[data-st-pagefx=b][data-tin=ember]{--up-line:1}
+html[data-st-pagefx=c][data-tin=ember]{--up-line:.7}
+
+/* ---------- loading and feedback (lab family J): the shimmer moves a layer (no repaint), rows crossfade in, an error flashes ---------- */
+html[data-st-loadfx] .sk{position:relative;overflow:hidden;background-image:none;background-color:rgba(255,255,255,.05);animation:none}
+html[data-st-loadfx] .sk:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--red) 24%,transparent) 50%,transparent 80%);transform:translate3d(-100%,0,0);animation:upShim 1.4s linear infinite}
+html[data-st-loadfx=b] .sk:after{animation-duration:1.4s}
+html[data-st-loadfx=c] .sk:after{animation-duration:2.2s}
+@keyframes upShim{to{transform:translate3d(100%,0,0)}}
+@media(prefers-reduced-motion:reduce){html[data-st-loadfx] .sk:after{animation:none}}
+html[data-motion=off][data-st-loadfx] .sk:after{animation:none}
+
+/* ---------- celebrations (lab family L): flash, finite rays, shockwaves and a springy icon; confetti bursts out and falls (the bits are driven in upgrades.js) ---------- */
+html[data-st-celebfx] #awardfx .afx-rays{animation:upRays 4.2s linear both}
+html[data-st-celebfx=b] #awardfx .afx-bits i{animation:none;left:50%;top:50%}
+html[data-st-celebfx] #awardfx .up-flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,236,170,.9),rgba(255,200,90,0) 65%);pointer-events:none;opacity:0}
+html[data-st-celebfx] #awardfx .up-shock{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;border:3px solid var(--gold,#efcf7a);pointer-events:none;opacity:0}
+html[data-st-celebfx=c] #awardfx .up-shock{display:none}
+@keyframes upRays{0%{opacity:0;transform:rotate(0)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){html[data-st-celebfx] #awardfx .afx-rays{animation:none}html[data-st-celebfx] #awardfx :is(.up-flash,.up-shock){display:none}}
+html[data-motion=off][data-st-celebfx] #awardfx .afx-rays{animation:none}
+html[data-motion=off][data-st-celebfx] #awardfx :is(.up-flash,.up-shock){display:none}
+
+/* ---------- glow and pointer (lab family M): endless loops pause off-screen and in a hidden tab, buttons lean toward a near pointer ---------- */
+html[data-st-glowfx] .up-off,html[data-st-glowfx] .up-off *,html[data-st-glowfx].up-hidden *{animation-play-state:paused}
+html[data-st-glowfx=b] :is(.keybtn,.btn.gold){translate:var(--up-mx,0px) var(--up-my,0px);transition:translate .45s cubic-bezier(.2,1.15,.3,1)}
+html[data-st-glowfx=b] :is(.keybtn,.btn.gold).up-mag{transition:translate .1s linear}
+html[data-st-glowfx=c] :is(.keybtn,.btn.gold){translate:none}
+@media(prefers-reduced-motion:reduce){html[data-st-glowfx] :is(.keybtn,.btn.gold){translate:none}}
+html[data-motion=off][data-st-glowfx] :is(.keybtn,.btn.gold){translate:none}
+
+/* ---------- island and rail menus (lab family O): the island reveals with a clip (text never stretches), items arrive one by one, the dot rail springs in ---------- */
+html[data-st-islandfx] .fx-isl .il{transform:translateX(-50%);clip-path:inset(0 25% 70% 25% round 20px);transition:opacity .2s,clip-path .26s cubic-bezier(.5,0,.8,.4)}
+html[data-st-islandfx] .fx-isl.open .il{clip-path:inset(0 0 0 0 round 22px);transition:opacity .2s,clip-path .46s cubic-bezier(.2,1.15,.3,1)}
+html[data-st-islandfx=c] .fx-isl.open .il{transition:opacity .2s,clip-path .3s cubic-bezier(.2,.8,.2,1)}
+html[data-st-islandfx=b] .fx-isl.open .il a{animation:upDrop .28s cubic-bezier(.2,.8,.2,1) both}
+html[data-st-islandfx=b] .fx-isl.open .il a:nth-child(2){animation-delay:.18s}
+html[data-st-islandfx=b] .fx-isl.open .il a:nth-child(3){animation-delay:.23s}
+html[data-st-islandfx=b] .fx-isl.open .il a:nth-child(4){animation-delay:.28s}
+html[data-st-islandfx=b] .fx-isl.open .il a:nth-child(n+5){animation-delay:.33s}
+html[data-st-islandfx=b] .fx-rail{transition:opacity .4s,transform .55s cubic-bezier(.2,1.15,.3,1)}
+@media(prefers-reduced-motion:reduce){html[data-st-islandfx] .fx-isl .il,html[data-st-islandfx] .fx-isl .il a{transition:none;animation:none}}
+html[data-motion=off][data-st-islandfx] :is(.fx-isl .il,.fx-isl .il a){transition:none;animation:none}
+
+/* ---------- side rail and owner button (lab family P): the owner panel grows out of the gold button, the active rail entry glides, the drawer springs in ---------- */
+html[data-st-railfx] .ofab-panel{transform-origin:100% 100%}
+html[data-st-railfx=b] .ofab-panel:not([hidden]){animation:upGrow .42s cubic-bezier(.2,1.15,.3,1) both}
+html[data-st-railfx=c] .ofab-panel:not([hidden]){animation:upGrow .28s cubic-bezier(.2,.8,.2,1) both}
+html[data-st-railfx=b] .cx-drawer{animation:upSlideIn .44s cubic-bezier(.2,1.15,.3,1) both}
+html[data-st-railfx=c] .cx-drawer{animation:upSlideIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes upGrow{from{opacity:0;scale:.3}}
+@keyframes upSlideIn{from{translate:0 100%}}
+@media(min-width:900px){html[data-st-railfx] .cx-drawer{animation-name:upSlideInX}}
+@keyframes upSlideInX{from{translate:100% 0}}
+@media(prefers-reduced-motion:reduce){html[data-st-railfx] :is(.ofab-panel,.cx-drawer){animation:none}}
+html[data-motion=off][data-st-railfx] :is(.ofab-panel,.cx-drawer){animation:none}
+
+/* ---------- header, logo and notices (lab family Q): rings, sparks and a sweep around the crest, a rolling badge number, an icon that pops in the notice ---------- */
+html[data-st-headerfx] .lg{position:relative}
+html[data-st-headerfx] .lg .up-lring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--gold,#efcf7a);pointer-events:none;opacity:0}
+html[data-st-headerfx] .lg .up-spark{position:absolute;width:5px;height:5px;margin:-2px;border-radius:50%;background:var(--gold,#efcf7a);box-shadow:0 0 6px var(--red);pointer-events:none;opacity:0}
+html[data-st-headerfx] .up-odo{position:absolute;left:0;right:0;top:0;text-align:center;pointer-events:none}
+html[data-st-headerfx=b] .ph-notice .ph-n-ic{animation:upIcon .48s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes upIcon{0%{scale:0}60%{scale:1.4}100%{scale:1}}
+html[data-st-headerfx=c] .lg .up-spark{display:none}
+@media(prefers-reduced-motion:reduce){html[data-st-headerfx] :is(.lg .up-lring,.lg .up-spark,.ph-notice .ph-n-ic){display:none;animation:none}}
+html[data-motion=off][data-st-headerfx] :is(.lg .up-lring,.lg .up-spark,.ph-notice .ph-n-ic){display:none;animation:none}
+
+/* ---------- showcase widgets (lab family R): towers and podium grow with overshoot, medals pop with a shine, the towers turn when dragged ---------- */
+html[data-st-widgetfx=b] .tw{animation:upTw .8s calc(var(--i,0)*.09s) cubic-bezier(.2,.8,.2,1) both}
+html[data-st-widgetfx=c] .tw{animation:upTwQ .6s calc(var(--i,0)*.06s) cubic-bezier(.2,.8,.2,1) both}
+html[data-st-widgetfx=b] .pd .blk{transform-origin:50% 100%;animation:upPod .7s cubic-bezier(.2,.8,.2,1) .2s backwards}
+html[data-st-widgetfx=b] .pd.p1 .blk{animation-delay:.31s}
+html[data-st-widgetfx=b] .pd.p3 .blk{animation-delay:.42s}
+html[data-st-widgetfx=b] .md{position:relative;overflow:hidden;animation:upMed .62s calc(var(--i,0)*.11s + .1s) cubic-bezier(.2,.8,.2,1) both}
+html[data-st-widgetfx=b] .md:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translate3d(-120%,0,0);animation:upShineOnce .6s calc(var(--i,0)*.11s + .7s) both;pointer-events:none}
+html[data-st-widgetfx] .towers{animation:none;transform:rotateX(-14deg) rotateY(var(--up-ry,-24deg));touch-action:pan-y;cursor:grab}
+html[data-st-widgetfx] .towers.up-drag{cursor:grabbing}
+@keyframes upTw{0%{scale:1 0}70%{scale:1 1.08}100%{scale:1 1}}
+@keyframes upTwQ{from{scale:1 .02}}
+@keyframes upPod{0%{scale:1 0}70%{scale:1 1.1}100%{scale:1 1}}
+@keyframes upMed{0%{opacity:0;scale:0}60%{opacity:1;scale:1.25}100%{opacity:1;scale:1}}
+@keyframes upShineOnce{from{transform:translate3d(-120%,0,0)}to{transform:translate3d(120%,0,0)}}
+@media(prefers-reduced-motion:reduce){html[data-st-widgetfx] :is(.tw,.pd .blk,.md,.md:after){animation:none}}
+html[data-motion=off][data-st-widgetfx] :is(.tw,.pd .blk,.md,.md:after){animation:none}

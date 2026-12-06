@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phoenix Matchday · /host Interactive Demo</title>
+<style is:global>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1e1f22;
+    color: #dbdee1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    padding: 18px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Demo Simulator Controls */
+  .sim-bar {
+    width: 100%;
+    max-width: 640px;
+    background: #141518;
+    border: 1px solid #35373c;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sim-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #949ba4;
+  }
+  .sim-group label { font-weight: 700; color: #b5bac1; text-transform: uppercase; font-size: 10px; letter-spacing: 0.6px; }
+  .sim-select, .sim-btn {
+    background: #2b2d31;
+    color: #f2f3f5;
+    border: 1px solid #404249;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sim-btn:hover { background: #383a40; }
+  .view-toggle {
+    display: inline-flex;
+    background: #0d0e11;
+    border: 1px solid #35373c;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .vt-btn {
+    background: transparent;
+    color: #949ba4;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .vt-btn.active {
+    background: #23262e;
+    color: #fbbf24;
+    box-shadow: 0 0 0 1px rgba(245,158,11,0.45);
+  }
+  .v2-section-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .b-counter-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #14161a;
+    border: 1px solid rgba(245, 158, 11, 0.7);
+    box-shadow: 0 0 9px rgba(245, 158, 11, 0.25);
+    border-radius: 5px;
+    padding: 2.5px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #f4f4f5;
+    white-space: nowrap;
+  }
+
+  .ext-header-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .ext-crest {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    background: #0a0705;
+    padding: 1.5px;
+    flex-shrink: 0;
+  }
+  .line-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 10px;
+    font-weight: 800;
+    color: #d4d4d8;
+    letter-spacing: 0.3px;
+  }
+  .ls-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 5px;
+    padding: 2px 6px;
+  }
+
+  .chem-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .form-dots {
+    display: inline-flex;
+    gap: 2px;
+    margin-left: 4px;
+    align-items: center;
+  }
+  .fd {
+    width: 5px; height: 5px; border-radius: 50%;
+  }
+  .fd.w { background: #4ade80; }
+  .fd.d { background: #fbbf24; }
+  .fd.l { background: #f87171; }
+  .pro-strip {
+    background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(34,197,94,0.08));
+    border-top: 1px solid rgba(245,158,11,0.32);
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #e4e4e7;
+  }
+
+  .ls-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .ui-ico { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; }
+
+
+  .channel-wrap {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .channel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f2f3f5;
+    padding: 0 4px;
+  }
+  .channel-head span.sub { font-size: 11px; color: #949ba4; font-weight: 500; }
+
+  /* Discord Message */
+  .discord-msg {
+    background: #313338;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #3f4147;
+  }
+  .discord-msg.ephemeral {
+    background: #1a1c22;
+    border: 1px solid #343844;
+    animation: fadeIn 0.18s ease-out;
+  }
+  .discord-msg.checkin {
+    background: #25302a;
+    border: 1px solid #2d6a4f;
+    animation: fadeIn 0.18s ease-out;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .msg-row { display: flex; gap: 12px; }
+  .bot-avatar {
+    width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+    background: #0a0705; border: 1px solid #3f434e; flex-shrink: 0;
+  }
+  .msg-body { flex: 1; min-width: 0; }
+  .msg-author { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .author-name { font-weight: 700; font-size: 14.5px; color: #f2f3f5; }
+  .app-badge { background: #5865f2; color: #fff; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+  .msg-time { font-size: 11px; color: #949ba4; }
+  .mention {
+    display: inline-block; background: rgba(88,101,242,0.25); color: #c9cdfb;
+    font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-bottom: 8px;
+  }
+
+  /* Components v2 Container */
+  .v2-card {
+    background: #2b2d31;
+    border: 1px solid #3f4147;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 12px;
+    transition: border-left-color 0.2s;
+  }
+  .v2-card.closed { border-left-color: #ef4444; }
+  .v2-card.cancelled { border-left-color: #6b7280; opacity: 0.85; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #a1a1aa; text-transform: uppercase; }
+  .session-title { font-size: 17px; font-weight: 800; color: #f2f3f5; margin-top: 2px; }
+  .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 11.5px; color: #b5bac1; }
+  .ts-chip { background: #383a40; padding: 2px 6px; border-radius: 4px; color: #dbdee1; font-weight: 500; }
+  .count-pill {
+    background: #14161a; border: 1px solid rgba(245, 158, 11, 0.65); border-radius: 6px;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.24);
+    padding: 4px 8px; font-size: 11.5px; font-weight: 700; color: #f2f3f5; white-space: nowrap;
+  }
+  .status-pill-closed {
+    background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.6); color: #fca5a5;
+    border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap;
+  }
+
+  /* Composite Graphic */
+  .graphic {
+    background: #0b0c0e;
+    border: 1px solid rgba(245, 158, 11, 0.65);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.22), inset 0 0 0 1px rgba(251, 191, 36, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 11px;
+  }
+  .graphic-banner {
+    background: linear-gradient(90deg, #111216 0%, #181a20 50%, #111216 100%);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+    box-shadow: 0 1px 8px rgba(245, 158, 11, 0.14);
+    padding: 8px 11px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .banner-left { display: flex; align-items: center; gap: 8px; }
+  .banner-crest { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; border: 1.5px solid #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.5); background: #0a0705; padding: 1px; }
+  .banner-kicker { font-size: 9px; font-weight: 800; letter-spacing: 1.1px; color: #a1a1aa; text-transform: uppercase; }
+  .banner-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.1; }
+  .banner-right { display: flex; gap: 5px; align-items: center; }
+  .b-badge {
+    font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 5px;
+    background: #23262e; border: 1px solid #3f434e; color: #f4f4f5;
+  }
+  .b-badge.dark { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); color: #e5e7eb; }
+  .b-badge.closed { background: rgba(239,68,68,0.24); border-color: #ef4444; color: #fca5a5; }
+
+  .graphic-body {
+    display: grid;
+    grid-template-columns: 1.36fr 1fr;
+    min-height: 405px;
+  }
+  @media (max-width: 560px) {
+    .graphic-body { grid-template-columns: 1.25fr 1fr; min-height: 290px; }
+    .pos-circle { width: 24px; height: 24px; font-size: 7px; }
+    .av { width: 13px; height: 13px; font-size: 7px; }
+    .p-name { font-size: 8.5px; }
+    .t-prim { font-size: 7px; padding: 1px 3px; }
+    .t-flex { font-size: 6.5px; padding: 0.5px 2.5px; }
+    .roster { padding: 5px 5px; }
+    .roster-foot { font-size: 7.5px; }
+  }
+
+  /* Vertical Pitch */
+  .pitch {
+    position: relative;
+    background: repeating-linear-gradient(180deg, #0c2a16 0px, #0c2a16 25px, #0f311b 25px, #0f311b 50px);
+    border-right: 1px solid rgba(245, 158, 11, 0.42);
+    overflow: hidden;
+  }
+  .pitch-lines { position: absolute; inset: 9px; border: 1.5px solid rgba(255,255,255,0.22); border-radius: 3px; }
+  .halfway { position: absolute; top: 50%; left: 0; right: 0; border-top: 1.5px solid rgba(255,255,255,0.22); }
+  .center-circle { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 1.5px solid rgba(255,255,255,0.22); border-radius: 50%; }
+  .box-top { position: absolute; top: 0; left: 50%; width: 112px; height: 42px; margin-left: -56px; border: 1.5px solid rgba(255,255,255,0.22); border-top: none; }
+  .box-bot { position: absolute; bottom: 0; left: 50%; width: 112px; height: 42px; margin-left: -56px; border: 1.5px solid rgba(255,255,255,0.22); border-bottom: none; }
+
+  .spot {
+    position: absolute;
+    transform: translate(-50%, -16px);
+    display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 2;
+  }
+  .pos-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8.5px; font-weight: 900; letter-spacing: 0.2px; color: #fff;
+    background: #14161a; border: 2px solid #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.65);
+    position: relative; z-index: 2;
+    overflow: hidden;
+  }
+  .pos-circle .bg-emblem {
+    position: absolute;
+    inset: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    opacity: 0.44;
+    filter: blur(1.2px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .pos-circle .pos-txt {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.9);
+  }
+  .pos-circle.att { border-color: #ef4444; background: radial-gradient(circle at 30% 30%, #3b1212, #150909); }
+  .pos-circle.cam { border-color: #f59e0b; background: radial-gradient(circle at 30% 30%, #3b2708, #161006); }
+  .pos-circle.wide { border-color: #06b6d4; background: radial-gradient(circle at 30% 30%, #09323d, #061418); }
+  .pos-circle.cdm { border-color: #a855f7; background: radial-gradient(circle at 30% 30%, #2a1242, #12081b); font-size: 7.5px; }
+  .pos-circle.def { border-color: #22c55e; background: radial-gradient(circle at 30% 30%, #0d361d, #07160d); }
+  .pos-circle.gk { border-color: #3b82f6; background: radial-gradient(circle at 30% 30%, #102752, #071022); }
+  .pos-circle.flex-only { border-color: #f59e0b; border-style: dashed; background: rgba(40,25,6,0.92); color: #fcd34d; }
+  .pos-circle.empty { border-color: #ef4444; border-style: dashed; background: rgba(48,10,10,0.92); color: #fca5a5; }
+
+  .av-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(10, 7, 5, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 2px 4px;
+    margin-top: -5px;
+    z-index: 3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.65);
+  }
+  .av {
+    width: 17px; height: 17px; border-radius: 50%; font-size: 8.5px; font-weight: 800; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid #0a0705; margin-left: -4px;
+  }
+  .av:first-child { margin-left: 0; }
+
+  .xi-avatar-circle {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 0 0 1px rgba(251,191,36,0.35), 0 3px 9px rgba(0,0,0,0.75);
+    overflow: hidden;
+    background: #14161a;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .xi-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .xi-name-pill {
+    display: inline-flex; align-items: center; gap: 3.5px;
+    background: rgba(10, 7, 5, 0.92);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 999px;
+    padding: 1.5px 6px 1.5px 2.5px;
+    margin-top: -6px;
+    z-index: 3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    white-space: nowrap;
+  }
+  .xi-name-pill img { width: 12px; height: 12px; border-radius: 2.5px; flex-shrink: 0; }
+  .xi-name-pill .nm { font-size: 9px; font-weight: 800; color: #f3f4f6; }
+  .xi-name-pill .rt { font-size: 8.5px; font-weight: 900; color: #4ade80; }
+
+  .xi-avatar-circle.ci-ready { border-color: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.55); }
+  .xi-avatar-circle.ci-late { border-color: #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,0.5); }
+  .xi-avatar-circle.ci-wait { border-color: #52525b; opacity: 0.62; box-shadow: none; }
+  .ci-dot {
+    position: absolute; top: -2px; right: -2px;
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 1.5px solid #0b0c0e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7.5px; font-weight: 900; color: #fff; z-index: 4;
+  }
+  .ci-dot.ready { background: #22c55e; }
+  .ci-dot.late { background: #f59e0b; color: #111; }
+  .ci-dot.wait { background: #52525b; }
+  .cap-tag {
+    position: absolute; top: -3px; left: -3px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: #f59e0b; color: #0a0705; border: 1.5px solid #0b0c0e;
+    font-size: 8px; font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 4;
+  }
+  .ci-badge {
+    font-size: 8.5px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px;
+  }
+  .ci-badge.ready { background: rgba(34,197,94,0.2); border: 1px solid #22c55e; color: #86efac; }
+  .ci-badge.late { background: rgba(245,158,11,0.2); border: 1px solid #f59e0b; color: #fcd34d; }
+  .ci-badge.wait { background: rgba(113,113,122,0.22); border: 1px solid #52525b; color: #a1a1aa; }
+
+  .xi-name-pill .rt.flex { color: #fcd34d; }
+
+  .av.more {
+    background: #1f2937; color: #fcd34d; font-size: 7.5px; font-weight: 900;
+    width: 18px; border-color: #f59e0b;
+  }
+  .flex-hint {
+    font-size: 7.5px; font-weight: 800; color: #fcd34d;
+    background: rgba(20,14,6,0.85); border: 1px solid rgba(245,158,11,0.45);
+    padding: 0.5px 4px; border-radius: 4px;
+  }
+
+  /* Right Roster Panel */
+  .roster { background: #111317; padding: 8px 9px; display: flex; flex-direction: column; justify-content: space-between; }
+  .roster-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 4px;
+  }
+  .roster-head span { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: #949ba4; text-transform: uppercase; }
+  .roster-head .green { color: #4ade80; }
+  .player-list { display: flex; flex-direction: column; gap: 2.5px; flex: 1; }
+  .p-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 2.5px 5px; border-radius: 4px; background: rgba(255,255,255,0.028);
+  }
+  .p-row.me { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); }
+  .p-name { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #f3f4f6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .p-tags { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
+  .t-prim { display: inline-flex; align-items: center; gap: 3px; font-size: 8.5px; font-weight: 800; padding: 1px 5px 1px 2px; border-radius: 4px; }
+  .t-prim img { width: 11px; height: 11px; border-radius: 2.5px; flex-shrink: 0; }
+  .t-prim.att { background: rgba(239,68,68,0.28); border: 1px solid #ef4444; color: #fca5a5; }
+  .t-prim.cam { background: rgba(245,158,11,0.25); border: 1px solid #f59e0b; color: #fcd34d; }
+  .t-prim.wide { background: rgba(6,182,212,0.24); border: 1px solid #06b6d4; color: #67e8f9; }
+  .t-prim.cdm { background: rgba(168,85,247,0.26); border: 1px solid #a855f7; color: #d8b4fe; }
+  .t-prim.def { background: rgba(34,197,94,0.24); border: 1px solid #22c55e; color: #86efac; }
+  .t-prim.gk { background: rgba(59,130,246,0.28); border: 1px solid #3b82f6; color: #93c5fd; }
+  .t-flex { font-size: 8px; font-weight: 700; padding: 1px 4px; border-radius: 3px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #9ca3af; }
+  .roster-foot { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 9.5px; line-height: 1.45; color: #9ca3af; }
+  .roster-foot strong { color: #e5e7eb; }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 7px; width: 100%; flex-wrap: wrap; }
+  .btn-row.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .d-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 35px; padding: 0 11px; border-radius: 5px; font-size: 12.5px; font-weight: 600;
+    color: #f2f3f5; background: #4e5058; border: none; cursor: pointer; white-space: nowrap;
+    transition: filter 0.12s, transform 0.08s;
+  }
+  .d-btn:hover:not(:disabled) { filter: brightness(1.12); }
+  .d-btn:active:not(:disabled) { transform: translateY(1px); }
+  .d-btn:disabled { background: #3b3d44 !important; color: #72767d !important; cursor: not-allowed; opacity: 0.72; border-color: transparent !important; }
+  .d-btn.grow { flex: 1; }
+  .d-btn.green { background: #248046; color: #fff; }
+  .d-btn.red { background: #da373c; color: #fff; }
+  .d-btn.blurple { background: #5865f2; color: #fff; }
+  .d-btn.outline-red { background: rgba(218,55,60,0.16); border: 1px solid rgba(218,55,60,0.5); color: #fca5a5; }
+  .d-btn.pos { height: 34px; padding: 0 5px; font-size: 11.5px; font-weight: 700; background: #3f424a; border: 1px solid rgba(255,255,255,0.08); }
+  .d-btn.pos.primary { background: #248046; border: 1.5px solid #4ade80; color: #fff; }
+  .d-btn.pos.flex { background: #4752c4; border: 1.5px solid #818cf8; color: #fff; }
+  .emj { width: 16px; height: 16px; border-radius: 3px; flex-shrink: 0; }
+
+  .hairline { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03)); margin: 10px 0 7px; }
+  .mgr-label { font-size: 9.5px; font-weight: 800; letter-spacing: 0.9px; color: #80848e; margin-bottom: 6px; text-transform: uppercase; }
+
+  .eph-meta { font-size: 11px; color: #949ba4; margin-top: 9px; display: flex; align-items: center; gap: 6px; }
+  .eph-meta button { background: none; border: none; color: #00a8fc; cursor: pointer; font-size: 11px; padding: 0; }
+  .eph-meta button:hover { text-decoration: underline; }
+  .eph-summary {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; padding: 8px 10px;
+    background: rgba(0,0,0,0.25); border-radius: 6px; border: 1px solid rgba(255,255,255,0.08);
+    font-size: 11.5px; align-items: center;
+  }
+  .sum-pill { padding: 2px 7px; border-radius: 4px; font-weight: 800; font-size: 10.5px; }
+  .sum-pill.p { background: rgba(36,128,70,0.35); border: 1px solid #4ade80; color: #bbf7d0; }
+  .sum-pill.f { background: rgba(88,101,242,0.35); border: 1px solid #818cf8; color: #c7d2fe; }
+
+  @media (max-width: 560px) {
+    body { padding: 10px 8px 48px; }
+    .sim-bar { padding: 8px 10px; gap: 8px; }
+    .view-toggle { flex-wrap: wrap; }
+    .vt-btn { padding: 5px 8px; font-size: 11px; }
+    .discord-msg { padding: 11px 10px; }
+    .bot-avatar { width: 32px; height: 32px; }
+    .v2-section-row, .card-top { flex-wrap: wrap; }
+    .graphic-banner { flex-wrap: wrap; gap: 6px; padding: 8px; }
+    .graphic-body { grid-template-columns: 1.25fr 1fr; min-height: 290px; }
+    .pitch { border-right: 1px solid rgba(245,158,11,0.42); border-bottom: none; }
+    .btn-row.grid5 { grid-template-columns: repeat(3, 1fr); }
+    .d-btn { height: 36px; font-size: 12px; padding: 0 9px; }
+    .pro-strip { flex-direction: column; align-items: flex-start; gap: 3px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="sim-bar">
+  <div class="sim-group" style="width:100%;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #26282e;">
+    <div style="display:flex;align-items:center;gap:7px;">
+      <label>Matchday Stage</label>
+      <div class="view-toggle">
+        <button id="stHost" class="vt-btn active" onclick="setStage('host')">1. Roll Call</button>
+        <button id="stCall" class="vt-btn" onclick="setStage('call')">2. Lineup Call</button>
+        <button id="stCheckin" class="vt-btn" onclick="setStage('checkin')">3. Check-In</button>
+        <button id="stLineup" class="vt-btn" onclick="setStage('lineup')">4. Final XI</button>
+      </div>
+    </div>
+    <span style="font-size:10.5px;color:#fbbf24;font-weight:700;">Pro Telemetry Suite</span>
+  </div>
+  <div class="sim-group">
+    <label>Formation</label>
+    <select id="formationSelect" class="sim-select">
+      <option value="3-1-4-2">3-1-4-2</option>
+      <option value="3-4-1-2">3-4-1-2</option>
+      <option value="3-4-2-1">3-4-2-1</option>
+      <option value="3-4-3">3-4-3</option>
+      <option value="3-5-2" selected>3-5-2 (CDM)</option>
+      <option value="3-5-2 (CAM)">3-5-2 (CAM)</option>
+      <option value="4-1-2-1-2">4-1-2-1-2</option>
+      <option value="4-1-2-1-2 (2)">4-1-2-1-2 (2)</option>
+      <option value="4-1-3-2">4-1-3-2</option>
+      <option value="4-1-4-1">4-1-4-1</option>
+      <option value="4-2-1-3">4-2-1-3</option>
+      <option value="4-2-2-2">4-2-2-2</option>
+      <option value="4-2-3-1">4-2-3-1</option>
+      <option value="4-2-3-1 (2)">4-2-3-1 (2)</option>
+      <option value="4-2-4">4-2-4</option>
+      <option value="4-3-1-2">4-3-1-2</option>
+      <option value="4-3-2-1">4-3-2-1</option>
+      <option value="4-3-3">4-3-3</option>
+      <option value="4-3-3 (2)">4-3-3 (2)</option>
+      <option value="4-3-3 (3)">4-3-3 (3)</option>
+      <option value="4-3-3 (4)">4-3-3 (4)</option>
+      <option value="4-4-1-1 (2)">4-4-1-1 (2)</option>
+      <option value="4-4-2">4-4-2</option>
+      <option value="4-4-2 (2)">4-4-2 (2)</option>
+      <option value="4-5-1">4-5-1</option>
+      <option value="4-5-1 (2)">4-5-1 (2)</option>
+      <option value="5-2-1-2">5-2-1-2</option>
+      <option value="5-2-3">5-2-3</option>
+      <option value="5-3-2">5-3-2</option>
+      <option value="5-4-1">5-4-1</option>
+    </select>
+  </div>
+  <div class="sim-group">
+    <label>Acting As</label>
+    <select id="userSelect" class="sim-select">
+      <option value="alex" selected>Alex (Manager)</option>
+      <option value="mateo">Mateo (Player)</option>
+      <option value="sam">Sam (Player)</option>
+    </select>
+  </div>
+  <div class="sim-group" style="width:100%;justify-content:space-between;padding-top:6px;border-top:1px solid #26282e;">
+    <div style="display:flex;align-items:center;gap:7px;">
+      <label>Layout View</label>
+      <div class="view-toggle">
+        <button id="vtCurrent" class="vt-btn" onclick="setLayoutMode('current')">Current (Approved)</button>
+        <button id="vtProposed" class="vt-btn" onclick="setLayoutMode('proposed')">✨ Proposed (Gold)</button>
+        <button id="vtPro" class="vt-btn active" onclick="setLayoutMode('pro')">🔥 Pro Telemetry</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="stressBtn" class="sim-btn" style="border-color:#52525b;color:#f4f4f5;">⚡ 30-Player</button>
+      <button id="resetBtn" class="sim-btn">↺ Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="channel-wrap">
+  <div class="channel-head">
+    <span># matchday-signups</span>
+    <span class="sub">Interactive /host Prototype · Click any button below</span>
+  </div>
+
+  <!-- PUBLIC /HOST POST -->
+  <div class="discord-msg" id="publicPost"></div>
+
+  <!-- PRIVATE IN-CHANNEL EPHEMERAL REPLY AREA -->
+  <div id="ephemeralArea"></div>
+
+  <!-- SIMULATED CHECK-IN POST AREA (TRIGGERED FROM DUGOUT) -->
+  <div id="checkinArea"></div>
+</div>
+
+<script is:inline>
+const FORMATIONS = {"3-1-4-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 26.3}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 26.3}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 30.3}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 30.3}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 49.7}, {"id": "LCB", "cat": "def", "x": 29.2, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 70.8, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "3-4-1-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 30.3}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 45.6}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 45.6}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 49.7}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 49.7}, {"id": "LCB", "cat": "def", "x": 29.2, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 70.8, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "3-4-2-1": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LF", "cat": "att", "x": 40.4, "y": 30.3}, {"id": "RF", "cat": "att", "x": 59.6, "y": 30.3}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 45.6}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 45.6}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 49.7}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 49.7}, {"id": "LCB", "cat": "def", "x": 29.2, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 70.8, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "3-4-3": [{"id": "LW", "cat": "att", "x": 21.2, "y": 10.0}, {"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "RW", "cat": "att", "x": 78.8, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 36.4}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 36.4}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 40.5}, {"id": "LCB", "cat": "def", "x": 29.2, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 70.8, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "3-5-2 (CAM)": [{"id": "LS", "cat": "att", "x": 38.8, "y": 10.0}, {"id": "RS", "cat": "att", "x": 61.2, "y": 10.0}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 29.0}, {"id": "LM", "cat": "wide", "x": 11.6, "y": 46.0}, {"id": "LDM", "cat": "cdm", "x": 38.8, "y": 51.0}, {"id": "RDM", "cat": "cdm", "x": 61.2, "y": 51.0}, {"id": "RM", "cat": "wide", "x": 88.4, "y": 46.0}, {"id": "LCB", "cat": "def", "x": 29.2, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 70.8, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "3-5-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "LWB", "cat": "wide", "x": 18.8, "y": 43.0}, {"id": "LCM", "cat": "cdm", "x": 37.2, "y": 43.0}, {"id": "RCM", "cat": "cdm", "x": 62.8, "y": 43.0}, {"id": "RWB", "cat": "wide", "x": 81.2, "y": 43.0}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 51.0}, {"id": "LCB", "cat": "def", "x": 31.6, "y": 67.0}, {"id": "RCB", "cat": "def", "x": 68.4, "y": 67.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-1-2-1-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 28.3}, {"id": "LCM", "cat": "cdm", "x": 34.0, "y": 41.5}, {"id": "RCM", "cat": "cdm", "x": 66.0, "y": 41.5}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 54.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 64.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 64.9}, {"id": "LCB", "cat": "def", "x": 39.6, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 60.4, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-1-2-1-2 (2)": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 25.3}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 36.4}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 36.4}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 54.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-1-3-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 26.3}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 26.3}, {"id": "CM", "cat": "cdm", "x": 50.0, "y": 30.3}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-1-4-1": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 26.3}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 26.3}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 30.3}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 30.3}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-2-1-3": [{"id": "LW", "cat": "att", "x": 21.2, "y": 10.0}, {"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "RW", "cat": "att", "x": 78.8, "y": 10.0}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 30.3}, {"id": "LDM", "cat": "cdm", "x": 40.4, "y": 49.7}, {"id": "RDM", "cat": "cdm", "x": 59.6, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-2-2-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "LAM", "cat": "cam", "x": 40.4, "y": 30.3}, {"id": "RAM", "cat": "cam", "x": 59.6, "y": 30.3}, {"id": "LDM", "cat": "cdm", "x": 40.4, "y": 49.7}, {"id": "RDM", "cat": "cdm", "x": 59.6, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-2-3-1": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LAM", "cat": "cam", "x": 26.0, "y": 29.7}, {"id": "RAM", "cat": "cam", "x": 74.0, "y": 29.7}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 32.6}, {"id": "LDM", "cat": "cdm", "x": 40.4, "y": 52.3}, {"id": "RDM", "cat": "cdm", "x": 59.6, "y": 52.3}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.1}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.1}, {"id": "LCB", "cat": "def", "x": 39.6, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 60.4, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-2-3-1 (2)": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 26.3}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 26.3}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 30.3}, {"id": "LDM", "cat": "cdm", "x": 40.4, "y": 49.7}, {"id": "RDM", "cat": "cdm", "x": 59.6, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-2-4": [{"id": "LW", "cat": "att", "x": 21.2, "y": 10.0}, {"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "RW", "cat": "att", "x": 78.8, "y": 10.0}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 40.5}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-3-1-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 30.3}, {"id": "LCM", "cat": "cdm", "x": 29.2, "y": 49.7}, {"id": "CM", "cat": "cdm", "x": 50.0, "y": 49.7}, {"id": "RCM", "cat": "cdm", "x": 70.8, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-3-2-1": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LF", "cat": "att", "x": 40.4, "y": 30.3}, {"id": "RF", "cat": "att", "x": 59.6, "y": 30.3}, {"id": "LCM", "cat": "cdm", "x": 29.2, "y": 49.7}, {"id": "CM", "cat": "cdm", "x": 50.0, "y": 49.7}, {"id": "RCM", "cat": "cdm", "x": 70.8, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-3-3": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LW", "cat": "att", "x": 23.6, "y": 19.0}, {"id": "RW", "cat": "att", "x": 76.4, "y": 19.0}, {"id": "LCM", "cat": "cdm", "x": 32.4, "y": 45.0}, {"id": "RCM", "cat": "cdm", "x": 67.6, "y": 45.0}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 53.0}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.0}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.0}, {"id": "LCB", "cat": "def", "x": 39.6, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 60.4, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-3-3 (2)": [{"id": "LW", "cat": "att", "x": 21.2, "y": 10.0}, {"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "RW", "cat": "att", "x": 78.8, "y": 10.0}, {"id": "LCM", "cat": "cdm", "x": 29.2, "y": 40.5}, {"id": "CDM", "cat": "cdm", "x": 50.0, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 70.8, "y": 40.5}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-3-3 (3)": [{"id": "LW", "cat": "att", "x": 21.2, "y": 10.0}, {"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "RW", "cat": "att", "x": 78.8, "y": 10.0}, {"id": "LDM", "cat": "cdm", "x": 29.2, "y": 40.5}, {"id": "CM", "cat": "cdm", "x": 50.0, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 70.8, "y": 40.5}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-3-3 (4)": [{"id": "LW", "cat": "att", "x": 21.2, "y": 10.0}, {"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "RW", "cat": "att", "x": 78.8, "y": 10.0}, {"id": "LCM", "cat": "cdm", "x": 29.2, "y": 40.5}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 70.8, "y": 40.5}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-4-1-1 (2)": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "CF", "cat": "att", "x": 50.0, "y": 30.3}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 45.6}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 45.6}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 49.7}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 49.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-4-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 37.4}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 37.4}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 43.7}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 43.7}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 64.7}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 64.7}, {"id": "LCB", "cat": "def", "x": 39.6, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 60.4, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-4-2 (2)": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 36.4}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 36.4}, {"id": "LDM", "cat": "cdm", "x": 40.4, "y": 40.5}, {"id": "RDM", "cat": "cdm", "x": 59.6, "y": 40.5}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-5-1": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 19.6, "y": 36.4}, {"id": "RM", "cat": "wide", "x": 80.4, "y": 36.4}, {"id": "LCM", "cat": "cdm", "x": 34.8, "y": 40.5}, {"id": "CM", "cat": "cdm", "x": 50.0, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 65.2, "y": 40.5}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "4-5-1 (2)": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 19.6, "y": 36.4}, {"id": "RM", "cat": "wide", "x": 80.4, "y": 36.4}, {"id": "LDM", "cat": "cdm", "x": 34.8, "y": 40.5}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 40.5}, {"id": "RDM", "cat": "cdm", "x": 65.2, "y": 40.5}, {"id": "LB", "cat": "wide", "x": 21.2, "y": 65.9}, {"id": "RB", "cat": "wide", "x": 78.8, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 40.4, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 59.6, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "5-2-1-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "CAM", "cat": "cam", "x": 50.0, "y": 30.3}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 49.7}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 49.7}, {"id": "LWB", "cat": "wide", "x": 19.6, "y": 65.9}, {"id": "RWB", "cat": "wide", "x": 80.4, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 34.8, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 65.2, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "5-2-3": [{"id": "LW", "cat": "att", "x": 21.2, "y": 10.0}, {"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "RW", "cat": "att", "x": 78.8, "y": 10.0}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 40.5}, {"id": "LWB", "cat": "wide", "x": 19.6, "y": 65.9}, {"id": "RWB", "cat": "wide", "x": 80.4, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 34.8, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 65.2, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "5-3-2": [{"id": "LS", "cat": "att", "x": 40.4, "y": 10.0}, {"id": "RS", "cat": "att", "x": 59.6, "y": 10.0}, {"id": "LCM", "cat": "cdm", "x": 34.0, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 66.0, "y": 40.5}, {"id": "CM", "cat": "cdm", "x": 50.0, "y": 44.6}, {"id": "LWB", "cat": "wide", "x": 18.0, "y": 56.8}, {"id": "RWB", "cat": "wide", "x": 82.0, "y": 56.8}, {"id": "LCB", "cat": "def", "x": 34.0, "y": 66.9}, {"id": "RCB", "cat": "def", "x": 66.0, "y": 66.9}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}], "5-4-1": [{"id": "ST", "cat": "att", "x": 50.0, "y": 10.0}, {"id": "LM", "cat": "wide", "x": 21.2, "y": 36.4}, {"id": "RM", "cat": "wide", "x": 78.8, "y": 36.4}, {"id": "LCM", "cat": "cdm", "x": 40.4, "y": 40.5}, {"id": "RCM", "cat": "cdm", "x": 59.6, "y": 40.5}, {"id": "LWB", "cat": "wide", "x": 19.6, "y": 65.9}, {"id": "RWB", "cat": "wide", "x": 80.4, "y": 65.9}, {"id": "LCB", "cat": "def", "x": 34.8, "y": 70.0}, {"id": "CB", "cat": "def", "x": 50.0, "y": 70.0}, {"id": "RCB", "cat": "def", "x": 65.2, "y": 70.0}, {"id": "GK", "cat": "gk", "x": 50.0, "y": 88.5}]};
+
+function uiIcon(kind) {
+  // Minimalist pure-white 2px-stroke geometric icon set (harmonizes cleanly on Green, Red, Blurple & Grey Discord buttons)
+  const svgs = {
+    in: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    maybe: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M9.7 9.4a2.4 2.4 0 014.4 1.2c-.5.9-1.6 1.3-2 2.2v.6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.1" fill="#ffffff"/>',
+    out: '<path d="M7 7l10 10M17 7L7 17" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>',
+    xi: '<rect x="4" y="4.5" width="16" height="15" rx="2.5" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M12 4.5v15M4 12h16" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.5"/><circle cx="8" cy="8.5" r="1.4" fill="#ffffff"/><circle cx="16" cy="8.5" r="1.4" fill="#ffffff"/><circle cx="12" cy="15.5" r="1.4" fill="#ffffff"/>',
+    roster: '<path d="M8 7h11M8 12h11M8 17h7" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/><circle cx="4.5" cy="7" r="1.2" fill="#ffffff"/><circle cx="4.5" cy="12" r="1.2" fill="#ffffff"/><circle cx="4.5" cy="17" r="1.2" fill="#ffffff"/>',
+    hub: '<path d="M7 17L17 7M10 7h7v7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    lock: '<rect x="5.5" y="11" width="13" height="9" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3" fill="none" stroke="#ffffff" stroke-width="2"/>',
+    override: '<path d="M12 12a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM5 19.5c.8-3 3.4-4.5 7-4.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><path d="M15.5 17.5l2 2 3.5-3.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    cal: '<rect x="4.5" y="6" width="15" height="13.5" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M8.5 4v3.5M15.5 4v3.5M4.5 10.5h15" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>',
+    cancel: '<circle cx="12" cy="12" r="8.2" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M7.5 7.5l9 9" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>'
+  };
+  return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${svgs[kind]}</svg>`);
+}
+
+function playerPortraitSvg(p, isSiteCard) {
+  const bg1 = isSiteCard ? "#2a1608" : "#1e2235";
+  const bg2 = isSiteCard ? p.color : "#3b426b";
+  const jersey = isSiteCard ? "#e8651a" : p.color;
+  const tag = isSiteCard ? "" : '<circle cx="19" cy="5" r="2.2" fill="#5865f2"/>';
+  return "data:image/svg+xml;utf8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">`
+    + `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>`
+    + `<rect width="24" height="24" fill="url(#g)"/>`
+    + `<circle cx="12" cy="9.2" r="4.1" fill="#f3d2b3"/>`
+    + `<path d="M4.5 23c1-4.8 3.8-7.2 7.5-7.2s6.5 2.4 7.5 7.2z" fill="${jersey}"/>`
+    + `<text x="12" y="21.2" text-anchor="middle" font-family="sans-serif" font-size="5.5" font-weight="900" fill="#fff">${p.initial}</text>`
+    + `${tag}</svg>`
+  );
+}
+
+function emblemWatermarkSvg(id, cat) {
+  const isRight = id.startsWith("R") && (id.endsWith("M") || id.endsWith("W") || id.endsWith("B"));
+  let col = "#4ade80", shape = '<path d="M12 3.2l7.5 2.9v5.8c0 4.6-3.2 7.8-7.5 9.2-4.3-1.4-7.5-4.6-7.5-9.2V6.1z" fill="COL"/>';
+  if (cat === "att") {
+    col = id.startsWith("R") ? "#fb923c" : "#f87171";
+    shape = '<path d="M12 3l6.8 14.5-6.8-3.4-6.8 3.4z" fill="COL"/>';
+  } else if (cat === "cam") {
+    col = "#fbbf24";
+    shape = '<path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z" fill="COL"/>';
+  } else if (cat === "wide") {
+    col = isRight ? "#38bdf8" : "#22d3ee";
+    shape = isRight
+      ? '<path d="M7 5l10 7-10 7v-4.2H3v-5.6h4z" fill="COL"/>'
+      : '<path d="M17 5L7 12l10 7v-4.2h4v-5.6h-4z" fill="COL"/>';
+  } else if (cat === "cdm") {
+    col = id.startsWith("R") ? "#c084fc" : "#a78bfa";
+    shape = '<path d="M12 2.8L20.5 12 12 21.2 3.5 12z" fill="COL"/>';
+  } else if (cat === "gk") {
+    col = "#60a5fa";
+    shape = '<circle cx="12" cy="12" r="8" fill="none" stroke="COL" stroke-width="2.6"/><circle cx="12" cy="12" r="3" fill="COL"/>';
+  }
+  return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${shape.replace(/COL/g, col)}</svg>`);
+}
+
+function emojiSvg(id, cat) {
+  const isLeft = id.startsWith("L") && (id.endsWith("M") || id.endsWith("W") || id.endsWith("B"));
+  const isRight = id.startsWith("R") && (id.endsWith("M") || id.endsWith("W") || id.endsWith("B"));
+  let bg = "#22c55e", shape = '<path d="M12 4.5l6.5 2.5v5c0 4-2.8 6.8-6.5 8-3.7-1.2-6.5-4-6.5-8V7z" fill="#fff"/>';
+  if (cat === "att") {
+    bg = id.startsWith("R") ? "#f4511e" : "#e53935";
+    shape = '<path d="M12 4.5l5.5 11.5-5.5-2.8-5.5 2.8z" fill="#fff"/>';
+  } else if (cat === "cam") {
+    bg = "#f59e0b";
+    shape = '<path d="M12 4.2l2.2 4.6 5.1.7-3.7 3.5.9 5-4.5-2.4L7.5 18l.9-5-3.7-3.5 5.1-.7z" fill="#fff"/>';
+  } else if (cat === "wide") {
+    bg = isRight ? "#0ea5e9" : "#06b6d4";
+    shape = isRight
+      ? '<path d="M8.5 6.5L15.5 12l-7 5.5v-3.5h-3v-4h3z" fill="#fff"/>'
+      : '<path d="M15.5 6.5L8.5 12l7 5.5v-3.5h3v-4h-3z" fill="#fff"/>';
+  } else if (cat === "cdm") {
+    bg = id.startsWith("R") ? "#a855f7" : "#8b5cf6";
+    shape = '<path d="M12 4.5L18.5 12 12 19.5 5.5 12z" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="'+bg+'"/>';
+  } else if (cat === "gk") {
+    bg = "#2563eb";
+    shape = '<circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="12" r="2.5" fill="#fff"/>';
+  } else if (cat === "def") {
+    bg = id === "LCB" ? "#10b981" : id === "RCB" ? "#14b8a6" : "#22c55e";
+  }
+  return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect rx="6" width="24" height="24" fill="${bg}"/>${shape}</svg>`);
+}
+
+const USERS = {
+  alex: { id:"alex", signedInAt: null, name:"Alex", initial:"A", color:"#e8651a", isManager:true, ovr:8.4, stat:"22G · 17A" },
+  mateo: { id:"mateo", signedInAt: minsAgo(48), name:"Mateo", initial:"M", color:"#e53935", isManager:false, ovr:8.7, stat:"42G · 19A" },
+  sam: { id:"sam", signedInAt: null, name:"Sam", initial:"S", color:"#06b6d4", isManager:false, ovr:7.8, stat:"84% Pass" }
+};
+
+function minsAgo(m) { return Date.now() - m * 60000; }
+function fmtSessionLabel(ts) {
+  const d = new Date(ts);
+  const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  let h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0");
+  const ap = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return `${days[d.getDay()]}, ${mons[d.getMonth()]} ${d.getDate()} · ${h}:${m} ${ap}`;
+}
+
+function fmtTime(ts) {
+  if (!ts) return "—";
+  return new Date(ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+
+function initialState() {
+  return {
+    formation: "3-5-2",
+    status: "open", // open | closed | cancelled
+    sessionTs: new Date(2026, 10, 27, 21, 0).getTime(),
+    actingAs: "alex",
+    stage: "host",
+    layoutMode: "pro",
+    checkinMap: { mateo:"ready", eli:"ready", devon:"ready", carlos:"ready", lucas:"ready", kai:"late", noah:"ready", marcus:"ready", leo:"wait", julian:"ready", diego:"ready", sofia:"ready" },
+    ephemeral: null, // null | { type:'picker', draft:[] } | { type:'dugout' } | { type:'notice', title, text } | { type:'reschedule' }
+    checkinPosted: false,
+    rsvps: [
+      { id:"mateo", signedInAt: minsAgo(48), name:"Mateo", initial:"M", color:"#e53935", status:"in", positions:["LS","RS","LCM"], ovr:8.7, stat:"42G · 19A" },
+      { id:"diego", signedInAt: minsAgo(41), edited: true, name:"Diego", initial:"D", color:"#f97316", status:"in", positions:["LS","RS"], ovr:8.3, stat:"31G · 14A" },
+      { id:"eli", signedInAt: minsAgo(38), name:"Eli", initial:"E", color:"#ea580c", status:"in", positions:["RS","RWB"], ovr:8.1, stat:"24G · 21A" },
+      { id:"carlos", signedInAt: minsAgo(35), name:"Carlos", initial:"C", color:"#f59e0b", status:"in", positions:["LCM","LWB"], ovr:8.5, stat:"18G · 38A" },
+      { id:"devon", signedInAt: minsAgo(31), name:"Devon", initial:"D", color:"#06b6d4", status:"in", positions:["LWB","RWB"], ovr:8.2, stat:"87% Pass" },
+      { id:"lucas", signedInAt: minsAgo(27), name:"Lucas", initial:"L", color:"#8b5cf6", status:"in", positions:["CDM","CB"], ovr:8.4, stat:"4.2 Tkl/G" },
+      { id:"sofia", signedInAt: minsAgo(22), fromMaybe: true, name:"Sofia", initial:"S", color:"#ec4899", status:"in", positions:["CDM","RCM"], ovr:7.9, stat:"89% Pass" },
+      { id:"kai", signedInAt: minsAgo(19), name:"Kai", initial:"K", color:"#a855f7", status:"in", positions:["RCM","CB"], ovr:8.3, stat:"3.8 Int/G" },
+      { id:"noah", signedInAt: minsAgo(16), name:"Noah", initial:"N", color:"#10b981", status:"in", positions:["LCB","CB"], ovr:8.1, stat:"14 CS" },
+      { id:"marcus", signedInAt: minsAgo(12), name:"Marcus", initial:"M", color:"#22c55e", status:"in", positions:["CB"], ovr:8.4, stat:"19 CS" },
+      { id:"leo", signedInAt: minsAgo(9), name:"Leo", initial:"L", color:"#14b8a6", status:"in", positions:["RCB","LCB"], ovr:8.0, stat:"12 CS" },
+      { id:"julian", signedInAt: minsAgo(5), name:"Julian", initial:"J", color:"#2563eb", status:"in", positions:["GK"], ovr:8.5, stat:"78% Saves" },
+      { id:"alex", name:"Alex", initial:"A", color:"#e8651a", status:"maybe", positions:[] },
+      { id:"sam", name:"Sam", initial:"S", color:"#06b6d4", status:"maybe", positions:[] },
+      { id:"omar", signedInAt: null, name:"Omar", initial:"O", color:"#84cc16", status:"maybe", positions:[] },
+      { id:"jay", signedInAt: null, name:"Jay", initial:"J", color:"#64748b", status:"out", positions:[] },
+      { id:"chris", signedInAt: null, name:"Chris", initial:"C", color:"#64748b", status:"out", positions:[] }
+    ]
+  };
+}
+
+let state = initialState();
+
+function mapPosToFormation(pos, slots) {
+  if (slots.some(s => s.id === pos)) return pos;
+  const alts = {
+    LS:["ST","CF","LW","LF"], RS:["ST","CF","RW","RF"], ST:["LS","RS","CF"],
+    LWB:["LB","LM","LW","LCB"], RWB:["RB","RM","RW","RCB"],
+    LCM:["CM","CAM","LDM","LCDM","LM"], RCM:["CM","CAM","RDM","RCDM","RM"],
+    CDM:["LDM","LCDM","CM","LCM","CB"], CB:["LCB","RCB","CDM"]
+  };
+  for (const a of (alts[pos] || [])) {
+    if (slots.some(s => s.id === a)) return a;
+  }
+  return slots[0].id;
+}
+
+function getSlotCat(id) {
+  const s = FORMATIONS[state.formation].find(x => x.id === id);
+  return s ? s.cat : "def";
+}
+
+
+function computeStartingXI() {
+  const slots = FORMATIONS[state.formation];
+  const pool = state.rsvps.filter(r => r.status === "in" && r.positions.length > 0).map((p, idx) => ({
+    ...p,
+    ovr: p.ovr || 7.8,
+    stat: p.stat || "All-Time",
+    hasSiteCard: idx % 4 !== 3,
+    mapped: [...new Set(p.positions.map(pos => mapPosToFormation(pos, slots)))]
+  }));
+  const used = new Set();
+  const assigned = {};
+  slots.forEach(s => {
+    const cands = pool.filter(p => !used.has(p.id) && p.mapped[0] === s.id).sort((a,b) => b.ovr - a.ovr);
+    if (cands[0]) { assigned[s.id] = { p: cands[0], mode: "primary" }; used.add(cands[0].id); }
+  });
+  slots.forEach(s => {
+    if (assigned[s.id]) return;
+    const cands = pool.filter(p => !used.has(p.id) && p.mapped.includes(s.id)).sort((a,b) => b.ovr - a.ovr);
+    if (cands[0]) { assigned[s.id] = { p: cands[0], mode: "flex" }; used.add(cands[0].id); }
+  });
+  // 1-step flex shift for any still-open slot (smart solver!)
+  slots.forEach(s => {
+    if (assigned[s.id]) return;
+    const benchCands = pool.filter(p => !used.has(p.id)).sort((a,b) => b.ovr - a.ovr);
+    for (const [otherSlot, pick] of Object.entries(assigned)) {
+      if (pick.p.mapped.includes(s.id)) {
+        const repl = benchCands.find(b => b.mapped.includes(otherSlot));
+        if (repl) {
+          assigned[s.id] = { p: pick.p, mode: "flex" };
+          assigned[otherSlot] = { p: repl, mode: repl.mapped[0] === otherSlot ? "primary" : "flex" };
+          used.add(repl.id);
+          break;
+        }
+      }
+    }
+  });
+  const bench = pool.filter(p => !used.has(p.id)).sort((a,b) => (a.signedInAt || 9e15) - (b.signedInAt || 9e15));
+  return { slots, assigned, bench };
+}
+
+function renderCheckinStage() {
+  const { slots, assigned, bench } = computeStartingXI();
+  const timeLabel = fmtSessionLabel(state.sessionTs);
+  const starters = slots.map(s => ({ slot: s, pick: assigned[s.id] })).filter(x => x.pick);
+  const stOf = (id) => state.checkinMap[id] || "wait";
+  const readyCnt = starters.filter(x => stOf(x.pick.p.id) === "ready").length;
+  const lateCnt = starters.filter(x => stOf(x.pick.p.id) === "late").length;
+  const waitCnt = starters.filter(x => stOf(x.pick.p.id) === "wait").length;
+
+  const spotsHtml = slots.map(s => {
+    const pick = assigned[s.id];
+    if (!pick) return `<div class="spot" style="left:${s.x}%; top:${s.y}%;"><div class="pos-circle ${s.cat}"><span class="pos-txt">${s.id}</span></div><div class="flex-hint">OPEN</div></div>`;
+    const p = pick.p;
+    const st = stOf(p.id);
+    const dotGlyph = st === "ready" ? "✓" : (st === "late" ? "⏱" : "·");
+    return `<div class="spot" style="left:${s.x}%; top:${s.y}%;">
+      <div style="position:relative;">
+        <div class="xi-avatar-circle ci-${st}"><img src="${playerPortraitSvg(p, p.hasSiteCard)}" alt="${p.name}"></div>
+        <span class="ci-dot ${st}">${dotGlyph}</span>
+      </div>
+      <div class="xi-name-pill">
+        <img src="${emojiSvg(s.id, s.cat)}" alt="${s.id}">
+        <span class="nm">${p.name}</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  const starterRows = starters.map(({ slot, pick }) => {
+    const p = pick.p, st = stOf(p.id);
+    const stTxt = st === "ready" ? "IN LOBBY" : (st === "late" ? "LATE" : "WAITING");
+    return `<div class="p-row">
+      <span class="p-name"><span class="t-prim ${slot.cat}" style="margin-right:2px;"><img src="${emojiSvg(slot.id, slot.cat)}">${slot.id}</span>${p.name}</span>
+      <span class="ci-badge ${st}">${stTxt}</span>
+    </div>`;
+  }).join("");
+
+  const benchRows = bench.map(b => {
+    const st = stOf(b.id);
+    return `${b.name} (${b.mapped[0]} · ${st === "ready" ? "✅ Ready" : "⏳ Wait"})`;
+  }).join(", ") || "None";
+
+  document.getElementById("publicPost").innerHTML = `
+    <div class="msg-row">
+      <img class="bot-avatar" src="./crest-sm.png" alt="Phoenix Fire">
+      <div class="msg-body">
+        <div class="msg-author">
+          <span class="author-name">Phoenix Matchday</span>
+          <span class="app-badge">✓ APP</span>
+          <span class="msg-time">#matchday-checkin · Auto-posted on Dugout publish</span>
+        </div>
+        <div class="mention">@Match · Starting XI</div>
+
+        <div class="v2-card">
+          <div class="v2-section-row">
+            <div class="ext-header-left">
+              <img class="ext-crest" src="./crest-sm.png" alt="Phoenix Fire">
+              <div>
+                <div class="eyebrow">PHOENIX FIRE · MATCHDAY CHECK-IN</div>
+                <div class="session-title">⏰ Lobby Check-In · ${state.formation}</div>
+                <div class="meta-line">
+                  <span class="ts-chip">${timeLabel}</span>
+                  <span>· Be in lobby 10m before kickoff</span>
+                </div>
+              </div>
+            </div>
+            <button class="d-btn" style="height:32px;font-size:12px;" onclick="openSquadHub()"><img class="ui-ico" src="${uiIcon('hub')}">Squad Hub</button>
+          </div>
+
+          <div class="graphic">
+            <div class="graphic-banner">
+              <div class="line-stats">
+                <span class="ls-chip" style="border-color:#22c55e;color:#86efac;">● ${readyCnt} IN LOBBY</span>
+                <span class="ls-chip" style="border-color:#f59e0b;color:#fcd34d;">● ${lateCnt} LATE</span>
+                <span class="ls-chip" style="border-color:#52525b;color:#a1a1aa;">● ${waitCnt} WAITING</span>
+              </div>
+              <div class="banner-right">
+                <span class="b-badge">${state.formation}</span>
+                <span class="b-badge dark" style="${readyCnt===starters.length?'border-color:#22c55e;color:#86efac;background:rgba(34,197,94,0.16);':''}">${readyCnt}/${starters.length} READY</span>
+              </div>
+            </div>
+
+            <div class="graphic-body">
+              <div class="pitch">
+                <div class="pitch-lines"><div class="box-top"></div><div class="halfway"></div><div class="center-circle"></div><div class="box-bot"></div></div>
+                ${spotsHtml}
+              </div>
+              <div class="roster">
+                <div class="roster-head">
+                  <span>STARTING XI · LOBBY STATUS</span>
+                  <span style="color:#4ade80;">${readyCnt}/${starters.length}</span>
+                </div>
+                <div class="player-list">${starterRows}</div>
+                <div class="roster-foot">
+                  <div>🪑 <strong>Standby Bench (${bench.length}):</strong> ${benchRows}</div>
+                </div>
+              </div>
+            </div>
+            <div class="pro-strip">
+              <span>⏱ <strong style="color:#fbbf24;">OPEN RULE:</strong> Manager trigger or auto 15m before kickoff · 5–10m grace</span>
+              <span style="color:#86efac;">Synced to Lineup Call</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="d-btn green grow" onclick="setCheckin('ready')"><img class="ui-ico" src="${uiIcon('in')}">I'm In Lobby ›</button>
+            <button class="d-btn" onclick="setCheckin('late')"><img class="ui-ico" src="${uiIcon('maybe')}">Running Late</button>
+            <button class="d-btn red" onclick="setCheckin('wait')"><img class="ui-ico" src="${uiIcon('out')}">Drop Out</button>
+            <button class="d-btn" onclick="openFullRoster()"><img class="ui-ico" src="${uiIcon('roster')}">Bench ›</button>
+          </div>
+
+          <div class="hairline"></div>
+          <div class="mgr-label">MANAGER CONTROLS</div>
+          <div class="btn-row">
+            <button class="d-btn blurple grow" onclick="pingMissing()"><img class="ui-ico" src="${uiIcon('override')}">Ping Missing (${waitCnt})</button>
+            <button class="d-btn grow" onclick="swapSubDemo()"><img class="ui-ico" src="${uiIcon('xi')}">Quick Sub ›</button>
+            <button class="d-btn green" onclick="setStage('lineup')"><img class="ui-ico" src="${uiIcon('in')}">Final Lineup ›</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  renderEphemeral();
+  document.getElementById("checkinArea").innerHTML = "";
+}
+
+function renderLineupStage(isCall = false) {
+  const { slots, assigned, bench } = computeStartingXI();
+  const timeLabel = fmtSessionLabel(state.sessionTs);
+  const starters = slots.map(s => ({ slot: s, pick: assigned[s.id] })).filter(x => x.pick);
+  const avgOvr = starters.length ? (starters.reduce((a, x) => a + x.pick.p.ovr, 0) / starters.length).toFixed(2) : "—";
+  const captainId = starters.sort((a,b) => b.pick.p.ovr - a.pick.p.ovr)[0]?.pick.p.id;
+
+  const filled = slots.filter(s => assigned[s.id]);
+  let chemLines = "";
+  for (let i = 0; i < filled.length; i++) {
+    for (let j = i + 1; j < filled.length; j++) {
+      const a = filled[i], b = filled[j];
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 34) {
+        const avg = (assigned[a.id].p.ovr + assigned[b.id].p.ovr) / 2;
+        const col = avg >= 8.4 ? "#4ade80" : (avg >= 8.1 ? "#fbbf24" : "#94a3b8");
+        chemLines += `<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%" stroke="${col}" stroke-width="2" stroke-opacity="0.58" stroke-dasharray="${avg>=8.4?'':'4 3'}"/>`;
+      }
+    }
+  }
+
+  const spotsHtml = slots.map(s => {
+    const pick = assigned[s.id];
+    if (!pick) return `<div class="spot" style="left:${s.x}%; top:${s.y}%;"><div class="pos-circle ${s.cat}"><span class="pos-txt">${s.id}</span></div><div class="flex-hint">OPEN</div></div>`;
+    const p = pick.p;
+    const isCap = p.id === captainId;
+    return `<div class="spot" style="left:${s.x}%; top:${s.y}%;">
+      <div style="position:relative;">
+        <div class="xi-avatar-circle"><img src="${playerPortraitSvg(p, p.hasSiteCard)}" alt="${p.name}"></div>
+        ${isCap ? `<span class="cap-tag" title="Captain">C</span>` : ""}
+      </div>
+      <div class="xi-name-pill">
+        <img src="${emojiSvg(s.id, s.cat)}" alt="${s.id}">
+        <span class="nm">${p.name}</span>
+        <span class="rt ${pick.mode==='flex'?'flex':''}">${p.ovr.toFixed(1)}</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  const xiListHtml = slots.map(s => {
+    const pick = assigned[s.id];
+    if (!pick) return "";
+    const p = pick.p;
+    return `<div class="p-row">
+      <span class="p-name"><span class="t-prim ${s.cat}" style="margin-right:2px;"><img src="${emojiSvg(s.id, s.cat)}">${s.id}</span>${p.name}${p.id===captainId?' <strong style="color:#fbbf24;">©</strong>':''}</span>
+      <span class="p-tags">${isCall ? `<span class="ci-badge late">CALLED UP</span>` : `<span style="font-size:9px;color:#94a3b8;">${p.stat}</span><span class="t-flex" style="color:#4ade80;border-color:rgba(74,222,128,0.4);">${p.ovr.toFixed(1)}</span>`}</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("publicPost").innerHTML = `
+    <div class="msg-row">
+      <img class="bot-avatar" src="./crest-sm.png" alt="Phoenix Fire">
+      <div class="msg-body">
+        <div class="msg-author">
+          <span class="author-name">Phoenix Matchday</span>
+          <span class="app-badge">✓ APP</span>
+          <span class="msg-time">${isCall ? "#matchday-lineups · Provisional Call-Up (Pre-Check-In)" : "#matchday-lineups · Official Confirmed XI"}</span>
+        </div>
+        <div class="mention">@Match</div>
+
+        <div class="v2-card">
+          <div class="v2-section-row">
+            <div class="ext-header-left">
+              <img class="ext-crest" src="./crest-sm.png" alt="Phoenix Fire">
+              <div>
+                <div class="eyebrow">${isCall ? "PHOENIX FIRE · PROVISIONAL LINEUP CALL" : "PHOENIX FIRE · OFFICIAL STARTING XI"}</div>
+                <div class="session-title">${isCall ? "📣 Lineup Call · " : "🏆 Official XI · "}${state.formation}</div>
+                <div class="meta-line">
+                  <span class="ts-chip">${timeLabel}</span>
+                  <span>· ${isCall ? "Check-in required to lock spot" : "Locked & confirmed after Check-In"}</span>
+                </div>
+              </div>
+            </div>
+            <button class="d-btn" style="height:32px;font-size:12px;" onclick="openSquadHub()"><img class="ui-ico" src="${uiIcon('hub')}">Squad Hub</button>
+          </div>
+
+          <div class="graphic">
+            <div class="graphic-banner">
+              <div class="line-stats">
+                ${isCall ? `
+                  <span class="ls-chip" style="border-color:#f59e0b;color:#fcd34d;">📣 ${starters.length} CALLED UP</span>
+                  <span class="ls-chip">🪑 ${bench.length} STANDBY</span>
+                  <span class="ls-chip">⏱ CHECK-IN -15M</span>
+                ` : `
+                  <span class="ls-chip" style="border-color:#4ade80;color:#86efac;">AVG OVR ${avgOvr}</span>
+                  <span class="ls-chip" style="border-color:#f59e0b;color:#fcd34d;">CHEM 92</span>
+                  <span class="ls-chip">74% FORM</span>
+                `}
+              </div>
+              <div class="banner-right">
+                <span class="b-badge">${state.formation}</span>
+                <span class="b-badge dark" style="${isCall ? "border-color:#f59e0b;color:#fcd34d;background:rgba(245,158,11,0.16);" : "border-color:#22c55e;color:#86efac;background:rgba(34,197,94,0.16);"}">${isCall ? "PROVISIONAL" : "FINAL XI"}</span>
+              </div>
+            </div>
+
+            <div class="graphic-body">
+              <div class="pitch">
+                <div class="pitch-lines"><div class="box-top"></div><div class="halfway"></div><div class="center-circle"></div><div class="box-bot"></div></div>
+                ${isCall ? "" : `<svg class="chem-svg">${chemLines}</svg>`}
+                ${spotsHtml}
+              </div>
+              <div class="roster">
+                <div class="roster-head">
+                  <span>${isCall ? "PROVISIONAL XI · CALLED UP" : "OFFICIAL XI · ALL-TIME STATS"}</span>
+                  <span style="color:#fbbf24;">${starters.length}/11</span>
+                </div>
+                <div class="player-list">${xiListHtml}</div>
+                <div class="roster-foot">
+                  <div>🪑 <strong>Matchday Bench (${bench.length}):</strong> ${bench.map(b => `${b.name} (${b.ovr.toFixed(1)} · ${b.mapped[0]})`).join(", ") || "None"}</div>
+                </div>
+              </div>
+            </div>
+            <div class="pro-strip">
+              <span>${isCall ? "⏰ <strong style=\"color:#fbbf24;\">ACTION REQUIRED:</strong> Check-In opens on Manager trigger or auto 15m before kickoff" : "🔥 <strong style=\"color:#4ade80;\">CONFIRMED XI:</strong> Manual lock or auto-fallback from Game 1 (manager-verified)"}</span>
+              <span style="color:#a1a1aa;">© Captain · Top Rated</span>
+            </div>
+          </div>
+
+          ${isCall ? `
+          <div class="btn-row">
+            <button class="d-btn green grow" onclick="setStage('checkin')"><img class="ui-ico" src="${uiIcon('in')}">Go to Check-In ›</button>
+            <button class="d-btn" onclick="openPlayStyles()"><img class="ui-ico" src="${uiIcon('roster')}">Play Styles ›</button>
+            <button class="d-btn red" onclick="setCheckin('wait')"><img class="ui-ico" src="${uiIcon('out')}">Can't Make It</button>
+          </div>
+          <div class="hairline"></div>
+          <div class="mgr-label">MANAGER CONTROLS</div>
+          <div class="btn-row">
+            <button class="d-btn green grow" onclick="setStage('checkin')"><img class="ui-ico" src="${uiIcon('in')}">Open Check-In Now ›</button>
+            <button class="d-btn blurple" onclick="openSquadHub()"><img class="ui-ico" src="${uiIcon('xi')}">Edit Dugout</button>
+            <button class="d-btn" onclick="swapSubDemo()"><img class="ui-ico" src="${uiIcon('override')}">Quick Sub ›</button>
+          </div>
+          ` : `
+          <div class="btn-row">
+            <button class="d-btn blurple grow" onclick="openPlayStyles()"><img class="ui-ico" src="${uiIcon('roster')}">My Position Play Style ›</button>
+            <button class="d-btn grow" onclick="openSquadHub()"><img class="ui-ico" src="${uiIcon('hub')}">Full Match Card</button>
+          </div>
+          <div class="hairline"></div>
+          <div class="mgr-label">MANAGER CONTROLS</div>
+          <div class="btn-row">
+            <button class="d-btn grow" onclick="swapSubDemo()"><img class="ui-ico" src="${uiIcon('override')}">Late Sub ›</button>
+            <button class="d-btn grow" onclick="repostNotice()"><img class="ui-ico" src="${uiIcon('cal')}">Refresh Broadcast</button>
+          </div>
+          `}
+        </div>
+      </div>
+    </div>`;
+  renderEphemeral();
+  document.getElementById("checkinArea").innerHTML = "";
+}
+
+function render() {
+  if (state.stage === 'checkin') { renderCheckinStage(); return; }
+  if (state.stage === 'call') { renderLineupStage(true); return; }
+  if (state.stage === 'lineup') { renderLineupStage(false); return; }
+  const slots = FORMATIONS[state.formation];
+  const me = USERS[state.actingAs];
+  const inList = state.rsvps.filter(r => r.status === "in" && r.positions.length > 0);
+  const maybeList = state.rsvps.filter(r => r.status === "maybe");
+  const outList = state.rsvps.filter(r => r.status === "out");
+
+  // Compute primary & flex per slot
+  const bySlot = {};
+  slots.forEach(s => bySlot[s.id] = { primary: [], flex: [] });
+  inList.forEach(p => {
+    const mapped = [...new Set(p.positions.map(pos => mapPosToFormation(pos, slots)))];
+    p._mapped = mapped;
+    const prim = mapped[0];
+    if (bySlot[prim]) bySlot[prim].primary.push(p);
+    mapped.slice(1).forEach(f => { if (bySlot[f]) bySlot[f].flex.push(p); });
+  });
+
+  // Sort roster by formation slot order
+  const order = {};
+  slots.forEach((s, i) => order[s.id] = i);
+  const sortedIn = [...inList].sort((a, b) => (order[a._mapped[0]] ?? 99) - (order[b._mapped[0]] ?? 99));
+
+  const coveredSlots = slots.filter(s => bySlot[s.id].primary.length > 0).length;
+  const totalReplied = inList.length + maybeList.length + outList.length;
+  const lineCnt = { att: 0, mid: 0, def: 0, gk: 0 };
+  inList.forEach(p => {
+    const c = getSlotCat(p._mapped[0]);
+    if (c === "att") lineCnt.att++;
+    else if (c === "gk") lineCnt.gk++;
+    else if (c === "def") lineCnt.def++;
+    else lineCnt.mid++;
+  });
+  const timeLabel = fmtSessionLabel(state.sessionTs);
+  const isLocked = state.status !== "open";
+  const rightTopBadge = state.status === "closed"
+    ? `<div class="status-pill-closed">🔒 SIGN-UPS CLOSED</div>`
+    : state.status === "cancelled"
+    ? `<div class="status-pill-closed" style="border-color:#9ca3af;color:#d1d5db;background:rgba(156,163,175,0.2);">🚫 CANCELLED</div>`
+    : `<div class="count-pill">✅ ${inList.length} · ❔ ${maybeList.length} · ❌ ${outList.length}</div>`;
+
+  const spotsHtml = slots.map(s => {
+    const d = bySlot[s.id];
+    const hasP = d.primary.length > 0;
+    const hasF = d.flex.length > 0;
+    const pillClass = s.cat;
+    const cntClass = hasP ? s.cat : (hasF ? "zero" : "open");
+    const shownAvs = d.primary.slice(0, 3);
+    const extraAvs = d.primary.length - shownAvs.length;
+    const pillInner = hasP
+      ? `<div class="av-pill">${shownAvs.map(p => `<div class="av" style="background:${p.color};" title="${p.name} (Primary ${s.id})">${p.initial}</div>`).join("")}${extraAvs > 0 ? `<div class="av more">+${extraAvs}</div>` : ""}</div>`
+      : "";
+    const flexHtml = hasF ? `<div class="flex-hint">+${d.flex.length} flex</div>` : (!hasP ? `<div class="flex-hint" style="color:#fca5a5;border-color:rgba(239,68,68,0.5);">OPEN</div>` : "");
+    return `
+      <div class="spot" style="left:${s.x}%; top:${s.y}%;">
+        <div class="pos-circle ${pillClass}"><img class="bg-emblem" src="${emblemWatermarkSvg(s.id, s.cat)}" alt=""><span class="pos-txt">${s.id}</span></div>
+        ${pillInner}
+        ${flexHtml}
+      </div>`;
+  }).join("");
+
+  const visibleIn = sortedIn.slice(0, 12);
+  const hiddenCount = sortedIn.length - visibleIn.length;
+  const rosterRowsHtml = visibleIn.map(p => {
+    const prim = p._mapped[0];
+    const flex = p._mapped.slice(1);
+    const cat = getSlotCat(prim);
+    const isMe = p.id === me.id;
+    return `
+      <div class="p-row ${isMe ? 'me' : ''}">
+        <span class="p-name"><span class="p-dot" style="background:${p.color};"></span>${p.name}${isMe ? ' (You)' : ''}${state.layoutMode==="pro" ? `<span class="form-dots" title="Last 5 form">${(p.ovr>=8.4?["w","w","w","d","w"]:p.ovr>=8.1?["w","d","w","w","l"]:["w","l","d","w","w"]).map(r=>`<span class="fd ${r}"></span>`).join("")}</span>` : ""}</span>
+        <span class="p-tags">
+          <span class="t-prim ${cat}"><img src="${emojiSvg(prim, cat)}" alt="">${prim}</span>
+          ${flex.map(f => `<span class="t-flex">${f}</span>`).join("")}
+        </span>
+      </div>`;
+  }).join("");
+
+  document.getElementById("publicPost").innerHTML = `
+    <div class="msg-row">
+      <img class="bot-avatar" src="./crest-sm.png" alt="Phoenix Fire">
+      <div class="msg-body">
+        <div class="msg-author">
+          <span class="author-name">Phoenix Matchday</span>
+          <span class="app-badge">✓ APP</span>
+          <span class="msg-time">Today at 9:00 PM</span>
+        </div>
+        <div class="mention">@Match</div>
+
+        <div class="v2-card ${state.status}">
+          ${(state.layoutMode === "proposed" || state.layoutMode === "pro") ? `
+          <div class="v2-section-row">
+            <div class="ext-header-left">
+              <img class="ext-crest" src="./crest-sm.png" alt="Phoenix Fire">
+              <div>
+                <div class="eyebrow">PHOENIX FIRE · MATCHDAY</div>
+                <div class="session-title">🏆 League Session · ${state.formation}</div>
+                <div class="meta-line">
+                  <span class="ts-chip">${timeLabel}</span>
+                  <span>· Unlimited</span>
+                </div>
+              </div>
+            </div>
+            <button class="d-btn" style="height:32px;font-size:12px;" onclick="openSquadHub()"><img class="ui-ico" src="${uiIcon('hub')}">Squad Hub</button>
+          </div>
+          ` : `
+          <div class="card-top">
+            <div class="ext-header-left">
+              <img class="ext-crest" src="./crest-sm.png" alt="Phoenix Fire">
+              <div>
+                <div class="eyebrow">PHOENIX FIRE · MATCHDAY</div>
+                <div class="session-title">🏆 League Session · ${state.formation}</div>
+                <div class="meta-line">
+                  <span class="ts-chip">${timeLabel}</span>
+                  <span>· Unlimited</span>
+                </div>
+              </div>
+            </div>
+            ${rightTopBadge}
+          </div>
+          `}
+
+          <div class="graphic">
+            <div class="graphic-banner">
+              <div class="line-stats">
+                <span class="ls-chip"><span class="ls-dot" style="background:#ef4444;"></span>ATT ${lineCnt.att}</span>
+                <span class="ls-chip"><span class="ls-dot" style="background:#a855f7;"></span>MID ${lineCnt.mid}</span>
+                <span class="ls-chip"><span class="ls-dot" style="background:#22c55e;"></span>DEF ${lineCnt.def}</span>
+                <span class="ls-chip"><span class="ls-dot" style="background:#3b82f6;"></span>GK ${lineCnt.gk}</span>
+              </div>
+              <div class="banner-right">
+                ${(state.layoutMode === "proposed" || state.layoutMode === "pro") ? `
+                  <span class="b-counter-gold"><span style="color:#4ade80;">✓ ${inList.length}</span><span style="color:#52525b;">·</span><span style="color:#fbbf24;">? ${maybeList.length}</span><span style="color:#52525b;">·</span><span style="color:#f87171;">✕ ${outList.length}</span></span>
+                ` : ``}
+                <span class="b-badge">${state.formation}</span>
+                ${state.status === "closed"
+                  ? `<span class="b-badge closed">LOCKED</span>`
+                  : `<span class="b-badge dark" style="${coveredSlots===11?'border-color:#22c55e;color:#86efac;background:rgba(34,197,94,0.16);':''}">${coveredSlots}/11 FILLED</span>`}
+              </div>
+            </div>
+
+            <div class="graphic-body">
+              <div class="pitch">
+                <div class="pitch-lines">
+                  <div class="box-top"></div>
+                  <div class="halfway"></div>
+                  <div class="center-circle"></div>
+                  <div class="box-bot"></div>
+                </div>
+                ${spotsHtml}
+              </div>
+              <div class="roster">
+                <div class="roster-head">
+                  <span>SQUAD · PRIMARY + FLEX</span>
+                  <span style="color:#949ba4;">${totalReplied} REPLIED</span>
+                </div>
+                <div class="player-list">${rosterRowsHtml}${hiddenCount > 0 ? `<div class="p-row" style="justify-content:center;background:rgba(245,158,11,0.12);border:1px dashed rgba(245,158,11,0.45);cursor:pointer;" onclick="openFullRoster()"><span style="font-size:9.5px;font-weight:800;color:#fcd34d;">+${hiddenCount} more signed up · Click to view full list</span></div>` : ""}</div>
+                <div class="roster-foot">
+                  <div>❔ <strong>Maybe (${maybeList.length}):</strong> ${maybeList.map(x=>x.name).join(", ") || "None"}</div>
+                  <div>❌ <strong>Out (${outList.length}):</strong> ${outList.map(x=>x.name).join(", ") || "None"}</div>
+                </div>
+              </div>
+            </div>
+            ${state.layoutMode === "pro" ? `<div class="pro-strip"><span>🔥 <strong style="color:#fbbf24;">PRO TELEMETRY:</strong> Projected XI Avg <strong style="color:#4ade80;">8.34</strong> · 74% Recent Win Form</span><span style="color:#a1a1aa;">Chem Links Active in Suggested XI</span></div>` : ""}
+          </div>
+
+          ${(state.layoutMode === "proposed" || state.layoutMode === "pro") ? `
+          <div class="btn-row">
+            <button class="d-btn green grow" ${isLocked ? "disabled" : ""} onclick="openPicker()"><img class="ui-ico" src="${uiIcon('in')}">I'm In ›</button>
+            <button class="d-btn" ${isLocked ? "disabled" : ""} onclick="setSimpleStatus('maybe')"><img class="ui-ico" src="${uiIcon('maybe')}">Maybe</button>
+            <button class="d-btn red" ${isLocked ? "disabled" : ""} onclick="setSimpleStatus('out')"><img class="ui-ico" src="${uiIcon('out')}">Out</button>
+            <button class="d-btn blurple" onclick="openSuggestedXI()"><img class="ui-ico" src="${uiIcon('xi')}">Suggested XI ✦</button>
+            <button class="d-btn" onclick="openFullRoster()"><img class="ui-ico" src="${uiIcon('roster')}">Roster ›</button>
+          </div>
+
+          <div class="hairline"></div>
+          <div class="mgr-label">MANAGER CONTROLS</div>
+
+          <div class="btn-row">
+            ${state.status === "open"
+              ? `<button class="d-btn grow" onclick="closeAndLineup()"><img class="ui-ico" src="${uiIcon('lock')}">Close &amp; Lineup ›</button>`
+              : `<button class="d-btn green grow" onclick="reopenSignups()">Reopen</button>`}
+            <button class="d-btn" ${state.status === "cancelled" ? "disabled" : ""} onclick="openOverride()"><img class="ui-ico" src="${uiIcon('override')}">Override ›</button>
+            <button class="d-btn" ${state.status === "cancelled" ? "disabled" : ""} onclick="openReschedule()"><img class="ui-ico" src="${uiIcon('cal')}">Reschedule ›</button>
+            <button class="d-btn red" ${state.status === "cancelled" ? "disabled" : ""} onclick="cancelSession()"><img class="ui-ico" src="${uiIcon('cancel')}">Cancel</button>
+          </div>
+          ` : `
+          <div class="btn-row">
+            <button class="d-btn green grow" ${isLocked ? "disabled" : ""} onclick="openPicker()">✅ I'm In</button>
+            <button class="d-btn" ${isLocked ? "disabled" : ""} onclick="setSimpleStatus('maybe')">❔ Maybe</button>
+            <button class="d-btn red" ${isLocked ? "disabled" : ""} onclick="setSimpleStatus('out')">❌ Out</button>
+            <button class="d-btn blurple" onclick="openSuggestedXI()">✨ Suggested XI</button>
+            <button class="d-btn" onclick="openFullRoster()">📋 Roster</button>
+          </div>
+
+          <div class="hairline"></div>
+          <div class="mgr-label">MANAGER CONTROLS</div>
+
+          <div class="btn-row">
+            ${state.status === "open"
+              ? `<button class="d-btn grow" onclick="closeAndLineup()">🔒 Close &amp; Lineup</button>`
+              : `<button class="d-btn green grow" onclick="reopenSignups()">🔓 Reopen</button>`}
+            <button class="d-btn" ${state.status === "cancelled" ? "disabled" : ""} onclick="openOverride()">🛠 Override</button>
+            <button class="d-btn" ${state.status === "cancelled" ? "disabled" : ""} onclick="openReschedule()">📅 Reschedule</button>
+            <button class="d-btn red" ${state.status === "cancelled" ? "disabled" : ""} onclick="cancelSession()">🚫 Cancel</button>
+          </div>
+          `}
+        </div>
+      </div>
+    </div>
+  `;
+
+  renderEphemeral();
+  renderCheckin();
+}
+
+function renderEphemeral() {
+  const area = document.getElementById("ephemeralArea");
+  if (!state.ephemeral) { area.innerHTML = ""; return; }
+  const me = USERS[state.actingAs];
+  const slots = FORMATIONS[state.formation];
+
+  if (state.ephemeral.type === "picker") {
+    const draft = state.ephemeral.draft;
+    const row1 = slots.slice(0, 5);
+    const row2 = slots.slice(5, 10);
+    const row3 = slots.slice(10);
+
+    const renderBtn = s => {
+      const idx = draft.indexOf(s.id);
+      const cls = idx === 0 ? "primary" : (idx > 0 ? "flex" : "");
+      const mark = idx === 0 ? " ★" : (idx > 0 ? " ✓" : "");
+      return `<button class="d-btn pos ${cls}" onclick="togglePos('${s.id}')"><img class="emj" src="${emojiSvg(s.id, s.cat)}">${s.id}${mark}</button>`;
+    };
+
+    const summaryHtml = draft.length === 0
+      ? `<span style="color:#949ba4;">Tap at least one position below...</span>`
+      : `<span class="sum-pill p">★ Primary: ${draft[0]}</span>` + draft.slice(1).map(f => `<span class="sum-pill f">Flex: ${f}</span>`).join("");
+
+    area.innerHTML = `
+      <div class="discord-msg ephemeral">
+        <div class="msg-row">
+          <img class="bot-avatar" src="./crest-sm.png">
+          <div class="msg-body">
+            <div class="msg-author">
+              <span class="author-name">Phoenix Matchday</span>
+              <span class="app-badge">✓ APP</span>
+              <span class="msg-time">Only ${me.name} can see this</span>
+            </div>
+            <div style="font-size:14px; font-weight:800; color:#fff;">Pick Your Positions · ${state.formation}</div>
+            <div style="font-size:12px; color:#b5bac1; margin-top:2px;">Pick up to <strong>3 positions</strong>. 1st tap = <strong style="color:#4ade80;">★ Primary</strong>, up to 2 extra = <strong style="color:#a5b4fc;">Flex</strong>. Re-open anytime to edit or cancel.</div>
+
+            <div class="eph-summary">${summaryHtml}</div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div class="btn-row grid5">${row1.map(renderBtn).join("")}</div>
+              <div class="btn-row grid5">${row2.map(renderBtn).join("")}</div>
+              <div class="btn-row">
+                ${row3.map(s => `<button class="d-btn pos ${draft.indexOf(s.id)===0?'primary':draft.indexOf(s.id)>0?'flex':''}" style="width:calc((100% - 24px)/5);" onclick="togglePos('${s.id}')"><img class="emj" src="${emojiSvg(s.id, s.cat)}">${s.id}${draft.indexOf(s.id)===0?' ★':draft.indexOf(s.id)>0?' ✓':''}</button>`).join("")}
+                <button class="d-btn green grow" ${draft.length===0?"disabled":""} onclick="savePositions()">✓ Save Positions</button>
+                <button class="d-btn" onclick="clearDraft()">Clear</button>
+              </div>
+            </div>
+
+            <div class="eph-meta">👁 Only you can see this (in-channel ephemeral, no DM needed) · <button onclick="dismissEph()">Dismiss message</button></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.ephemeral.type === "dugout") {
+    const inCount = state.rsvps.filter(r => r.status === "in").length;
+    area.innerHTML = `
+      <div class="discord-msg ephemeral">
+        <div class="msg-row">
+          <img class="bot-avatar" src="./crest-sm.png">
+          <div class="msg-body">
+            <div class="msg-author">
+              <span class="author-name">Phoenix Matchday</span>
+              <span class="app-badge">✓ APP</span>
+              <span class="msg-time">Manager only</span>
+            </div>
+            <div style="font-size:14px; font-weight:800; color:#fff;">🔒 Sign-ups Locked (${inCount} Players Ready)</div>
+            <div style="font-size:12px; color:#b5bac1; margin:5px 0 10px; line-height:1.45;">
+              The public post above now shows <strong>SIGN-UPS CLOSED</strong> with disabled buttons. Open the Match Dugout to build your ${state.formation} starting XI using everyone's Primary &amp; Flex picks — publishing there will automatically post the <strong>Check-In</strong>.
+            </div>
+            <div class="btn-row">
+              <button class="d-btn blurple grow" onclick="simulateDugoutPublish()">📋 Open Match Dugout &amp; Publish XI ↗</button>
+            </div>
+            <div class="eph-meta">👁 Only you can see this · <button onclick="dismissEph()">Dismiss message</button></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.ephemeral.type === "reschedule") {
+    const dLabel = fmtSessionLabel(state.ephemeral.draftTs);
+    area.innerHTML = `
+      <div class="discord-msg ephemeral">
+        <div class="msg-row">
+          <img class="bot-avatar" src="./crest-sm.png">
+          <div class="msg-body">
+            <div class="msg-author"><span class="author-name">Phoenix Matchday</span><span class="app-badge">✓ APP</span><span class="msg-time">Manager only</span></div>
+            <div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:4px;">📅 Reschedule Session</div>
+            <div style="background:#111317;border:1px solid rgba(245,158,11,0.5);border-radius:6px;padding:8px 10px;text-align:center;font-size:14px;font-weight:800;color:#fbbf24;margin-bottom:8px;">${dLabel}</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="btn-row">
+                <button class="d-btn grow" onclick="bumpDraftTs(-86400000)">◀ -1 Day</button>
+                <button class="d-btn grow" onclick="bumpDraftTs(86400000)">+1 Day ▶</button>
+              </div>
+              <div class="btn-row">
+                <button class="d-btn grow" onclick="bumpDraftTs(-3600000)">-1 hr</button>
+                <button class="d-btn grow" onclick="bumpDraftTs(-900000)">-15m</button>
+                <button class="d-btn grow" onclick="bumpDraftTs(900000)">+15m</button>
+                <button class="d-btn grow" onclick="bumpDraftTs(3600000)">+1 hr</button>
+              </div>
+              <div class="btn-row">
+                <button class="d-btn green grow" onclick="saveReschedule()">✓ Save New Time</button>
+                <button class="d-btn" onclick="dismissEph()">Cancel</button>
+              </div>
+            </div>
+            <div class="eph-meta">👁 Only you can see this · <button onclick="dismissEph()">Dismiss message</button></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.ephemeral.type === "override") {
+    const targetId = state.ephemeral.targetId;
+    const draft = state.ephemeral.draft;
+    const slots = FORMATIONS[state.formation];
+    const clubRoster = [
+      ...state.rsvps,
+      ...[{ id:"elena", name:"Elena", initial:"E", color:"#ec4899", status:"none", positions:[], ovr:8.2 },
+          { id:"kieran", name:"Kieran", initial:"K", color:"#14b8a6", status:"none", positions:[], ovr:8.0 },
+          { id:"vini", name:"Vini", initial:"V", color:"#f97316", status:"none", positions:[], ovr:8.3 },
+          { id:"toby", name:"Toby", initial:"T", color:"#6366f1", status:"none", positions:[], ovr:7.9 }]
+          .filter(x => !state.rsvps.some(r => r.id === x.id))
+    ];
+    const opts = clubRoster.map(r => `<option value="${r.id}" ${r.id===targetId?"selected":""}>${r.name} (${r.status==="none"?"NO RESPONSE YET":r.status.toUpperCase()})</option>`).join("");
+    const row1 = slots.slice(0, 5), row2 = slots.slice(5, 10), row3 = slots.slice(10);
+    const rBtn = s => {
+      const idx = draft.indexOf(s.id);
+      const cls = idx === 0 ? "primary" : (idx > 0 ? "flex" : "");
+      return `<button class="d-btn pos ${cls}" onclick="togglePos('${s.id}')"><img class="emj" src="${emojiSvg(s.id, s.cat)}">${s.id}${idx===0?" ★":idx>0?" ✓":""}</button>`;
+    };
+    area.innerHTML = `
+      <div class="discord-msg ephemeral">
+        <div class="msg-row">
+          <img class="bot-avatar" src="./crest-sm.png">
+          <div class="msg-body">
+            <div class="msg-author"><span class="author-name">Phoenix Matchday</span><span class="app-badge">✓ APP</span><span class="msg-time">Manager Override</span></div>
+            <div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:6px;">🛠 Override Sign-Up on Behalf of Player</div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+              <label style="font-size:11px;color:#949ba4;font-weight:700;">PLAYER:</label>
+              <select class="sim-select" style="flex:1;" onchange="changeOverrideTarget(this.value)">${opts}</select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="btn-row grid5">${row1.map(rBtn).join("")}</div>
+              <div class="btn-row grid5">${row2.map(rBtn).join("")}</div>
+              <div class="btn-row">
+                ${row3.map(s => `<button class="d-btn pos ${draft.indexOf(s.id)===0?'primary':draft.indexOf(s.id)>0?'flex':''}" style="width:calc((100% - 24px)/5);" onclick="togglePos('${s.id}')"><img class="emj" src="${emojiSvg(s.id, s.cat)}">${s.id}${draft.indexOf(s.id)===0?' ★':draft.indexOf(s.id)>0?' ✓':''}</button>`).join("")}
+                <button class="d-btn green grow" ${draft.length===0?"disabled":""} onclick="saveOverride('in')">✓ Set In</button>
+                <button class="d-btn" onclick="saveOverride('maybe')">Maybe</button>
+                <button class="d-btn red" onclick="saveOverride('out')">Out</button>
+              </div>
+            </div>
+            <div class="eph-meta">👁 Only you can see this · <button onclick="dismissEph()">Dismiss message</button></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.ephemeral.type === "suggestedXI") {
+    const slots = FORMATIONS[state.formation];
+    const pool = state.rsvps.filter(r => r.status === "in" && r.positions.length > 0).map((p, idx) => ({
+      ...p,
+      ovr: p.ovr || 7.8,
+      stat: p.stat || "All-Time",
+      hasSiteCard: idx % 4 !== 3, // simulate mix of site avatar cards + Discord PFP fallbacks
+      mapped: [...new Set(p.positions.map(pos => mapPosToFormation(pos, slots)))]
+    }));
+    const used = new Set();
+    const assigned = {};
+    const reasons = [];
+    // Pass 1: highest OVR Primary player per slot
+    slots.forEach(s => {
+      const cands = pool.filter(p => !used.has(p.id) && p.mapped[0] === s.id).sort((a,b) => b.ovr - a.ovr);
+      if (cands[0]) {
+        assigned[s.id] = { p: cands[0], mode: "primary" };
+        used.add(cands[0].id);
+        if (cands.length > 1) {
+          reasons.push(`<strong>${s.id}:</strong> ${cands[0].name} (${cands[0].ovr.toFixed(1)}) edges ${cands[1].name} (${cands[1].ovr.toFixed(1)}) on all-time rating`);
+        }
+      }
+    });
+    // Pass 2: highest OVR Flex player for any unfilled slot
+    slots.forEach(s => {
+      if (assigned[s.id]) return;
+      const cands = pool.filter(p => !used.has(p.id) && p.mapped.includes(s.id)).sort((a,b) => b.ovr - a.ovr);
+      if (cands[0]) {
+        assigned[s.id] = { p: cands[0], mode: "flex" };
+        used.add(cands[0].id);
+        reasons.push(`<strong>${s.id} (Flex Fill):</strong> ${cands[0].name} (${cands[0].ovr.toFixed(1)}) covers open slot from ${cands[0].mapped[0]}`);
+      }
+    });
+    const bench = pool.filter(p => !used.has(p.id)).sort((a,b) => b.ovr - a.ovr);
+    const starters = Object.values(assigned).map(x => x.p);
+    const avgOvr = starters.length ? (starters.reduce((a,b) => a + b.ovr, 0) / starters.length).toFixed(2) : "—";
+    const primCount = Object.values(assigned).filter(x => x.mode === "primary").length;
+    const flexCount = Object.values(assigned).filter(x => x.mode === "flex").length;
+
+    const xiSpots = slots.map(s => {
+      const pick = assigned[s.id];
+      if (!pick) {
+        return `<div class="spot" style="left:${s.x}%; top:${s.y}%;">
+          <div class="pos-circle ${s.cat}"><img class="bg-emblem" src="${emblemWatermarkSvg(s.id, s.cat)}" alt=""><span class="pos-txt">${s.id}</span></div>
+          <div class="flex-hint" style="color:#fca5a5;border-color:rgba(239,68,68,0.5);">OPEN</div>
+        </div>`;
+      }
+      const p = pick.p;
+      const srcType = p.hasSiteCard ? "Site Avatar Card" : "Discord PFP Fallback";
+      return `<div class="spot" style="left:${s.x}%; top:${s.y}%;">
+        <div class="xi-avatar-circle" title="${p.name} · ${srcType} · ${p.stat}">
+          <img src="${playerPortraitSvg(p, p.hasSiteCard)}" alt="${p.name}">
+        </div>
+        <div class="xi-name-pill">
+          <img src="${emojiSvg(s.id, s.cat)}" alt="${s.id}">
+          <span class="nm">${p.name}</span>
+          <span class="rt ${pick.mode==='flex'?'flex':''}">${p.ovr.toFixed(1)}</span>
+        </div>
+      </div>`;
+    }).join("");
+
+    area.innerHTML = `
+      <div class="discord-msg ephemeral">
+        <div class="msg-row">
+          <img class="bot-avatar" src="./crest-sm.png">
+          <div class="msg-body">
+            <div class="msg-author">
+              <span class="author-name">Phoenix Matchday</span>
+              <span class="app-badge">✓ APP</span>
+              <span class="msg-time">Manager Visualizer · All-Time Stats</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px;">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:#fff;">✨ Suggested XI · ${state.formation}</div>
+                <div style="font-size:11px;color:#b5bac1;">Gold circles = Site Avatar Card (Discord PFP fallback) · Pill = Position Icon + Name + OVR</div>
+              </div>
+              <span class="b-badge" style="border-color:#4ade80;color:#86efac;background:rgba(34,197,94,0.16);">AVG ${avgOvr}</span>
+            </div>
+
+            <div class="pitch" style="height:370px;border:1px solid rgba(245,158,11,0.6);box-shadow:0 0 12px rgba(245,158,11,0.2);border-radius:8px;margin-bottom:8px;">
+              <div class="pitch-lines"><div class="box-top"></div><div class="halfway"></div><div class="center-circle"></div><div class="box-bot"></div></div>
+              ${state.layoutMode === "pro" ? (() => {
+                const filled = slots.filter(s => assigned[s.id]);
+                let lines = "";
+                for (let i = 0; i < filled.length; i++) {
+                  for (let j = i + 1; j < filled.length; j++) {
+                    const a = filled[i], b = filled[j];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 34) {
+                      const avg = (assigned[a.id].p.ovr + assigned[b.id].p.ovr) / 2;
+                      const col = avg >= 8.4 ? "#4ade80" : (avg >= 8.1 ? "#fbbf24" : "#94a3b8");
+                      lines += `<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%" stroke="${col}" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="${avg>=8.4?'':'4 3'}"/>`;
+                    }
+                  }
+                }
+                return `<svg class="chem-svg">${lines}</svg>`;
+              })() : ""}
+              ${xiSpots}
+            </div>
+
+            <div style="font-size:11px;color:#cbd5e1;background:rgba(0,0,0,0.26);border:1px solid rgba(255,255,255,0.07);padding:8px 10px;border-radius:6px;margin-bottom:8px;line-height:1.5;">
+              <div style="font-weight:800;color:#fbbf24;font-size:10px;letter-spacing:0.6px;text-transform:uppercase;margin-bottom:3px;">Why This Lineup (${primCount} Primary · ${flexCount} Flex)</div>
+              ${reasons.slice(0, 3).map(r => `<div>• ${r}</div>`).join("") || "<div>• Every starter matched their Primary position by highest all-time rating.</div>"}
+              <div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.08);color:#949ba4;">
+                <strong style="color:#e5e7eb;">Bench (${bench.length}):</strong> ${bench.length ? bench.map(b => `${b.name} (${b.ovr.toFixed(1)} · ${b.mapped[0]})`).join(", ") : "None"}
+              </div>
+            </div>
+
+            ${me.isManager ? `
+            <div class="btn-row">
+              <button class="d-btn blurple grow" onclick="closeAndLineup()">✨ Lock &amp; Load Suggested XI ↗</button>
+              <button class="d-btn grow" onclick="closeAndLineup()">🎛 Choose Manually in Dugout ↗</button>
+            </div>` : ``}
+            <div class="eph-meta">👁 Only you can see this (${me.isManager ? "Manager view · Dugout controls enabled" : "Member view · Read-only"}) · <button onclick="dismissEph()">Dismiss message</button></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.ephemeral.type === "fullRoster") {
+    const slots = FORMATIONS[state.formation];
+    const inAll = state.rsvps
+      .filter(r => r.status === "in" && r.positions.length > 0)
+      .sort((a, b) => (a.signedInAt || 9e15) - (b.signedInAt || 9e15));
+    const lines = inAll.map((p, i) => {
+      const m = [...new Set(p.positions.map(pos => mapPosToFormation(pos, slots)))];
+      const cat = getSlotCat(m[0]);
+      const note = p.edited
+        ? `<span style="font-size:9px;color:#94a3b8;margin-left:4px;">(edited · kept time)</span>`
+        : (p.fromMaybe ? `<span style="font-size:9px;color:#fbbf24;margin-left:4px;">(from Maybe)</span>` : "");
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:11.5px;">
+        <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+          <span style="font-size:10px;font-weight:800;color:#fbbf24;width:20px;">#${i+1}</span>
+          <span style="font-size:10px;color:#94a3b8;font-variant-numeric:tabular-nums;width:54px;">${fmtTime(p.signedInAt)}</span>
+          <span style="font-weight:700;color:#f3f4f6;">${p.name}</span>${note}
+        </div>
+        <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;">
+          <span class="t-prim ${cat}"><img src="${emojiSvg(m[0], cat)}" alt="">${m[0]}</span>
+          ${m.slice(1).map(f => `<span class="t-flex">${f}</span>`).join("")}
+        </div>
+      </div>`;
+    }).join("");
+    area.innerHTML = `
+      <div class="discord-msg ephemeral">
+        <div class="msg-row">
+          <img class="bot-avatar" src="./crest-sm.png">
+          <div class="msg-body">
+            <div class="msg-author">
+              <span class="author-name">Phoenix Matchday</span>
+              <span class="app-badge">✓ APP</span>
+              <span class="msg-time">Sign-Up Priority Order (${inAll.length} IN)</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:800;color:#fff;margin-top:2px;">📋 Full Roster · Sign-Up Sequence</div>
+            <div style="font-size:11px;color:#b5bac1;margin:2px 0 8px;">Ordered by first <strong>I'm In</strong> commit time. Editing positions keeps priority; switching from <strong>Maybe → I'm In</strong> starts the clock when you commit.</div>
+            <div style="max-height:280px;overflow-y:auto;background:#111317;border:1px solid rgba(245,158,11,0.45);border-radius:7px;">${lines}</div>
+            <div class="eph-meta">👁 Only you can see this · <button onclick="dismissEph()">Dismiss message</button></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.ephemeral.type === "notice") {
+    area.innerHTML = `
+      <div class="discord-msg ephemeral">
+        <div class="msg-row">
+          <img class="bot-avatar" src="./crest-sm.png">
+          <div class="msg-body">
+            <div class="msg-author"><span class="author-name">Phoenix Matchday</span><span class="app-badge">✓ APP</span></div>
+            <div style="font-size:13.5px; font-weight:800; color:#fff;">${state.ephemeral.title}</div>
+            <div style="font-size:12px; color:#b5bac1; margin-top:3px;">${state.ephemeral.text}</div>
+            <div class="eph-meta">👁 Only you can see this · <button onclick="dismissEph()">Dismiss message</button></div>
+          </div>
+        </div>
+      </div>`;
+  }
+}
+
+function renderCheckin() {
+  const el = document.getElementById("checkinArea");
+  if (!state.checkinPosted) { el.innerHTML = ""; return; }
+  el.innerHTML = `
+    <div class="discord-msg checkin">
+      <div class="msg-row">
+        <img class="bot-avatar" src="./crest-sm.png">
+        <div class="msg-body">
+          <div class="msg-author">
+            <span class="author-name">Phoenix Matchday</span>
+            <span class="app-badge">✓ APP</span>
+            <span class="msg-time">Posted to #matchday-checkin</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; color:#86efac;">✅ Lineup Published — Check-In Is Live!</div>
+          <div style="font-size:12px; color:#d1fae5; margin:4px 0 9px;">
+            Triggered automatically after the manager published the <strong>${state.formation}</strong> XI in the Dugout. Selected players can now confirm lobby attendance.
+          </div>
+          <div class="btn-row">
+            <button class="d-btn green" onclick="alert('Checked in!')">✅ I'm Ready in Lobby</button>
+            <button class="d-btn" onclick="alert('Marked Running Late')">⏱ Running Late</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+window.openPicker = function() {
+  const me = USERS[state.actingAs];
+  const existing = state.rsvps.find(r => r.id === me.id);
+  const slots = FORMATIONS[state.formation];
+  const draft = existing && existing.status === "in"
+    ? existing.positions.map(p => mapPosToFormation(p, slots))
+    : [];
+  state.ephemeral = { type: "picker", draft: [...new Set(draft)] };
+  render();
+};
+
+window.togglePos = function(posId) {
+  const d = state.ephemeral.draft;
+  const idx = d.indexOf(posId);
+  if (idx >= 0) d.splice(idx, 1);
+  else if (d.length < 3) d.push(posId);
+  renderEphemeral();
+};
+
+window.clearDraft = function() {
+  state.ephemeral.draft = [];
+  renderEphemeral();
+};
+
+window.savePositions = function() {
+  const me = USERS[state.actingAs];
+  const draft = [...state.ephemeral.draft];
+  let rec = state.rsvps.find(r => r.id === me.id);
+  const wasIn = rec && rec.status === "in" && rec.signedInAt;
+  const wasMaybe = rec && rec.status === "maybe";
+  if (!rec) {
+    rec = { ...me, status: "in", positions: draft, signedInAt: Date.now() };
+    state.rsvps.push(rec);
+  } else {
+    rec.status = "in";
+    rec.positions = draft;
+    if (wasIn) {
+      rec.edited = true; // keeps original signedInAt priority!
+    } else {
+      rec.signedInAt = Date.now(); // Maybe/Out -> In starts clock NOW
+      if (wasMaybe) rec.fromMaybe = true;
+    }
+  }
+  state.ephemeral = {
+    type: "notice",
+    title: `✅ Saved for ${me.name}!`,
+    text: `Primary: <strong>${draft[0]}</strong>${draft.length > 1 ? ` · Flex: <strong>${draft.slice(1).join(", ")}</strong>` : ""}. ${wasIn ? `Original sign-up priority kept (<strong>${fmtTime(rec.signedInAt)}</strong>).` : `Queue timestamp locked at <strong>${fmtTime(rec.signedInAt)}</strong>.`}`
+  };
+  render();
+};
+
+window.setSimpleStatus = function(st) {
+  const me = USERS[state.actingAs];
+  let rec = state.rsvps.find(r => r.id === me.id);
+  if (!rec) { rec = { ...me, status: st, positions: [], signedInAt: null }; state.rsvps.push(rec); }
+  else { rec.status = st; rec.positions = []; rec.signedInAt = null; rec.edited = false; }
+  state.ephemeral = {
+    type: "notice",
+    title: st === "maybe" ? `❔ Marked Maybe (${me.name})` : `❌ Marked Out (${me.name})`,
+    text: "The public roll call above updated immediately."
+  };
+  render();
+};
+
+window.openSquadHub = function() {
+  state.ephemeral = { type: "notice", title: "Squad Hub ↗", text: "Opens the Phoenix Fire Squad Hub web app in a new tab." };
+  render();
+};
+
+window.closeAndLineup = function() {
+  const me = USERS[state.actingAs];
+  if (!me.isManager) {
+    state.ephemeral = { type: "notice", title: "🔒 Manager Only", text: `${me.name} doesn't have Manager permissions. Switch "Acting As" to Alex (Manager) in the top bar to test this!` };
+    render();
+    return;
+  }
+  state.status = "closed";
+  state.ephemeral = { type: "dugout" };
+  render();
+};
+
+window.reopenSignups = function() {
+  state.status = "open";
+  state.checkinPosted = false;
+  state.ephemeral = null;
+  render();
+};
+
+window.openReschedule = function() {
+  const me = USERS[state.actingAs];
+  if (!me.isManager) {
+    state.ephemeral = { type: "notice", title: "🔒 Manager Only", text: "Only Managers and above can reschedule sessions." };
+    render(); return;
+  }
+  state.ephemeral = { type: "reschedule", draftTs: state.sessionTs };
+  render();
+};
+window.bumpDraftTs = function(deltaMs) {
+  state.ephemeral.draftTs += deltaMs;
+  renderEphemeral();
+};
+window.saveReschedule = function() {
+  state.sessionTs = state.ephemeral.draftTs;
+  state.ephemeral = { type: "notice", title: "📅 Session Rescheduled", text: `Updated to <strong>${fmtSessionLabel(state.sessionTs)}</strong>.` };
+  render();
+};
+window.openOverride = function() {
+  const me = USERS[state.actingAs];
+  if (!me.isManager) {
+    state.ephemeral = { type: "notice", title: "🔒 Manager Only", text: "Only Managers and above can override sign-ups." };
+    render(); return;
+  }
+  const first = state.rsvps[0];
+  const slots = FORMATIONS[state.formation];
+  state.ephemeral = { type: "override", targetId: first.id, draft: first.positions.map(p => mapPosToFormation(p, slots)) };
+  render();
+};
+window.changeOverrideTarget = function(id) {
+  const rec = state.rsvps.find(r => r.id === id);
+  const slots = FORMATIONS[state.formation];
+  state.ephemeral.targetId = id;
+  state.ephemeral.draft = rec ? [...new Set(rec.positions.map(p => mapPosToFormation(p, slots)))] : [];
+  renderEphemeral();
+};
+window.saveOverride = function(st) {
+  let rec = state.rsvps.find(r => r.id === state.ephemeral.targetId);
+  if (!rec) {
+    const extras = { elena:{name:"Elena",initial:"E",color:"#ec4899",ovr:8.2}, kieran:{name:"Kieran",initial:"K",color:"#14b8a6",ovr:8.0}, vini:{name:"Vini",initial:"V",color:"#f97316",ovr:8.3}, toby:{name:"Toby",initial:"T",color:"#6366f1",ovr:7.9} };
+    const ex = extras[state.ephemeral.targetId];
+    if (!ex) return;
+    rec = { id: state.ephemeral.targetId, ...ex, status: "none", positions: [], signedInAt: null };
+    state.rsvps.push(rec);
+  }
+  if (st === "in") {
+    const wasIn = rec.status === "in" && rec.signedInAt;
+    rec.status = "in";
+    rec.positions = [...state.ephemeral.draft];
+    if (!wasIn) rec.signedInAt = Date.now(); else rec.edited = true;
+  } else {
+    rec.status = st;
+    rec.positions = [];
+    rec.signedInAt = null;
+  }
+  state.ephemeral = { type: "notice", title: `🛠 Override Saved for ${rec.name}`, text: `Updated ${rec.name} to <strong>${st.toUpperCase()}</strong>${st==="in"?` (${rec.positions.join(", ")})`:""}.` };
+  render();
+};
+
+window.cancelSession = function() {
+  const me = USERS[state.actingAs];
+  if (!me.isManager) {
+    state.ephemeral = { type: "notice", title: "🔒 Manager Only", text: "Only Managers and above can cancel sessions." };
+    render(); return;
+  }
+  state.status = "cancelled";
+  state.ephemeral = { type: "notice", title: "🚫 Session Cancelled", text: "Public post locked and marked cancelled." };
+  render();
+};
+
+window.simulateDugoutPublish = function() {
+  state.checkinPosted = true;
+  state.ephemeral = { type: "notice", title: "📋 Dugout Lineup Published!", text: "Check-In post was automatically dispatched below." };
+  render();
+};
+
+window.dismissEph = function() { state.ephemeral = null; render(); };
+
+window.setStage = function(st) {
+  state.stage = st;
+  state.ephemeral = null;
+  document.getElementById("stHost").classList.toggle("active", st === "host");
+  document.getElementById("stCall").classList.toggle("active", st === "call");
+  document.getElementById("stCheckin").classList.toggle("active", st === "checkin");
+  document.getElementById("stLineup").classList.toggle("active", st === "lineup");
+  render();
+};
+window.setCheckin = function(val) {
+  const me = USERS[state.actingAs];
+  state.checkinMap[me.id] = val;
+  state.ephemeral = { type: "notice", title: val==="ready" ? "✅ Checked In to Lobby!" : val==="late" ? "⏱ Marked Running Late" : "❌ Dropped Out", text: `${me.name}'s lobby status updated live on the Check-In pitch above.` };
+  render();
+};
+window.pingMissing = function() {
+  state.ephemeral = { type: "notice", title: "🔔 Missing Starters Pinged", text: "Sent a reminder ping to unchecked starters in #matchday-checkin." };
+  renderEphemeral();
+};
+window.swapSubDemo = function() {
+  state.ephemeral = { type: "notice", title: "🔄 Quick Sub Ready", text: "In the live bot, this opens a private 2-dropdown swap (Starter Out → Checked-In Bench Player In) and refreshes both Check-In and Lineup cards live." };
+  renderEphemeral();
+};
+window.openPlayStyles = function() {
+  state.ephemeral = { type: "notice", title: "📘 Position Play Styles", text: "Shows your personal role instructions from the Phoenix Fire Handbook for your assigned position." };
+  renderEphemeral();
+};
+window.repostNotice = function() {
+  state.ephemeral = { type: "notice", title: "📢 Lineup Refreshed", text: "Official Starting XI graphic refreshed with latest stats and chemistry." };
+  renderEphemeral();
+};
+
+window.setLayoutMode = function(m) {
+  state.layoutMode = m;
+  document.getElementById("vtCurrent").classList.toggle("active", m === "current");
+  document.getElementById("vtProposed").classList.toggle("active", m === "proposed");
+  document.getElementById("vtPro").classList.toggle("active", m === "pro");
+  render();
+};
+window.openFullRoster = function() { state.ephemeral = { type: "fullRoster" }; renderEphemeral(); };
+window.openSuggestedXI = function() { state.ephemeral = { type: "suggestedXI" }; renderEphemeral(); };
+
+document.getElementById("formationSelect").addEventListener("change", e => {
+  state.formation = e.target.value;
+  state.ephemeral = null;
+  render();
+});
+document.getElementById("userSelect").addEventListener("change", e => {
+  state.actingAs = e.target.value;
+  state.ephemeral = null;
+  render();
+});
+document.getElementById("stressBtn").addEventListener("click", () => {
+  const prevMode = state.layoutMode, prevForm = state.formation, prevUser = state.actingAs;
+  state = initialState();
+  state.layoutMode = prevMode;
+  state.formation = prevForm;
+  state.actingAs = prevUser;
+  const slots = FORMATIONS[state.formation].map(s => s.id);
+  const extraNames = ["Rico","Toby","Zane","Milo","Hector","Liam","Jude","Niko","Sami","Kobe","Enzo","Tariq","Dante","Beto","Axel","Vini","Gael","Ivan"];
+  const colors = ["#e53935","#f97316","#f59e0b","#06b6d4","#8b5cf6","#ec4899","#10b981","#22c55e","#3b82f6"];
+  extraNames.forEach((nm, i) => {
+    const p1 = slots[i % slots.length];
+    const p2 = slots[(i + 2) % slots.length];
+    const p3 = slots[(i + 5) % slots.length];
+    state.rsvps.push({ id:"ex"+i, name:nm, initial:nm[0], color:colors[i % colors.length], status:"in", positions:[p1, p2, p3], signedInAt: minsAgo(4 - Math.floor(i/5)), ovr: +(7.3 + (i % 15) * 0.1).toFixed(1), stat:"All-Time" });
+  });
+  render();
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  state = initialState();
+  document.getElementById("formationSelect").value = "3-5-2";
+  document.getElementById("userSelect").value = "alex";
+  render();
+});
+
+render();
+if (location.search.includes('view=proposed')) setLayoutMode('proposed');
+if (location.search.includes('view=pro')) setLayoutMode('pro');
+if (location.search.includes('stage=checkin')) setStage('checkin');
+if (location.search.includes('stage=lineup')) setStage('lineup');
+if (location.search.includes('view=xi')) openSuggestedXI();
+</script>
+</body>
+</html>

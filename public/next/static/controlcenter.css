@@ -1,0 +1,24 @@
+/* Staff › Control Center (next/static/controlcenter.js). The controls themselves (cards, switches, fields, pickers, buttons) are styled by ccui.css, the one
+   Control Center look; this file keeps only the panel frame and the data tables (audit log, routing). Phoenix orange comes from the theme tokens. */
+.cc-slicer{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px;padding:0;background:none}
+.cc-slicer .chip small{opacity:.7;margin-left:4px}
+.cc-panel{min-height:300px}
+.cc-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+/* Tables (audit log, notification routing): one back panel, hairline dividers, every cell centred on its row. On phones they turn into labelled row cards (ccui.js adds the labels). */
+#ccLive .tablewrap{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:var(--r,16px);overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px rgba(0,0,0,.35);overflow-x:auto}
+.cc-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.45}
+.cc-tbl th{padding:14px 16px;text-align:left;vertical-align:middle;font:600 11.5px/1.2 var(--body,Inter);letter-spacing:.09em;text-transform:uppercase;color:var(--cx-a2,#ffb27a);background:rgba(0,0,0,.28);border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.cc-tbl td{padding:16px 16px;vertical-align:middle;text-align:left;border-bottom:1px solid rgba(255,255,255,.055)}
+.cc-tbl tbody tr:last-child>td{border-bottom:0}
+.cc-tbl tbody tr:hover>td{background:rgba(255,255,255,.025)}
+.cc-tbl th.c,.cc-tbl td.c{text-align:center}.cc-tbl th.r,.cc-tbl td.r{text-align:right;white-space:nowrap}
+.cc-tbl td:first-child,.cc-tbl th:first-child{padding-left:24px}.cc-tbl td:last-child,.cc-tbl th:last-child{padding-right:24px}
+@media(max-width:899px){
+  #ccLive .tablewrap:has(.cc-tbl){background:none;border:0;box-shadow:none;overflow:visible}
+  .cc-tbl,.cc-tbl tbody,.cc-tbl tr,.cc-tbl td{display:block}.cc-tbl thead{display:none}
+  .cc-tbl tr{margin:0 0 10px;padding:14px;border:1px solid var(--cx-line,var(--line));border-radius:14px;background:linear-gradient(180deg,var(--cx-p2,var(--p2)),var(--cx-p1,var(--p1)));display:grid;gap:10px}
+  .cc-tbl td,.cc-tbl td:first-child,.cc-tbl td:last-child{padding:0!important;border:0!important;text-align:left!important}
+  .cc-tbl td[data-l]::before{content:attr(data-l);display:block;margin:0 0 4px;font:700 11px/1 var(--body,inherit);letter-spacing:.09em;text-transform:uppercase;color:var(--cx-mu,#aaa)}
+}
+@media(min-width:900px){.cc-slicer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.cc-slicer .chip{display:flex;align-items:center;justify-content:center;min-height:40px}}
+@media(min-width:700px){.cc-panel>p.muted{max-width:90ch}.sec>header .eyebrow a{display:inline-flex;align-items:center;min-height:24px;margin:-5px 0}}
